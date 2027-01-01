@@ -43,11 +43,11 @@ def tabs(cur,lang,sub=0):
     for k,lb,u in((lang,T[lang]['tab'],V[lang]['url']),(lang+'f',T[lang+'f']['tab'],V[lang+'f']['url']),(lang+'n1',T[lang]['nw']['h'],NU[lang])):
         o+=f'<span aria-current="page">{lb}</span>' if k==cur and not sub else f'<a href="{u}"{' aria-current="true"' if k==cur else ''}>{lb}</a>'
     return o
-def top(v,twin,cur,sub=0,obsah='obsah'):
+def top(v,twin,cur,sub=0,obsah='obsah',pomoc=0):
     """záhlaví: značka, pomoc, druhý jazyk; pod ním o čem web je a hlavní menu"""
     lang=V[v]['lang']; t=T[v]; ol='en' if lang=='cs' else 'cs'
     return f'''<a class="skip" href="#{obsah}">{t['skip']}</a>
-<header class="mast"><div class="top"><div class="container"><a class="mark" href="{V[lang]['url']}">{t['name']}</a><nav aria-label="{'Hlavní' if lang=='cs' else 'Main'}"><a href="{url(v,'stalo')}">{t['sos']}</a><a href="{twin}" hreflang="{ol}" lang="{ol}">{t['other']}</a></nav></div></div>
+<header class="mast"><div class="top"><div class="container"><a class="mark" href="{V[lang]['url']}">{t['name']}</a><nav aria-label="{'Hlavní' if lang=='cs' else 'Main'}"><a class="all" href="{V[v]['url']}#navody">{U4[v]['all']}</a><a class="lng" href="{twin}" hreflang="{ol}" lang="{ol}"><span class="long">{t['other']}</span><span class="short" aria-hidden="true">{'EN' if ol=='en' else 'CZ'}</span></a><a class="sos" href="{url(v,'stalo')}"{' aria-current="page"' if pomoc else ''}>{t['sos']}</a></nav></div></div>
 <p class="about{' sub' if sub else ''}"><span class="container">{inl(WEB[lang])}</span></p>
 <nav class="who" aria-label="{t['who']}"><div class="container">{tabs(cur,lang,sub)}</div></nav></header>
 '''
@@ -175,8 +175,8 @@ def site(v):
                 body+=f'<details id="navod-{i}"{" open" if len(gs)==1 or (al and i==1) else ""}><summary><h2>{inl(nm)}</h2>{"<span class=t>"+inl(tm)+"</span>" if tm else ""}</summary><div class="body">{blocks(b.splitlines(),ok)}</div></details>\n'
             body+='</div>'
         pr,nx=order[n-1] if n else None,order[n+1] if n+1<len(order) else None
-        nav=f'<nav class="next" aria-label="{"Další návody" if cs else "More guides"}">'+(f'<a href="{url(v,pr)}" rel="prev"><span>{"Předchozí" if cs else "Previous"}</span><b>{inl(C[pr][0])}</b></a>' if pr else '')+(f'<a href="{url(v,nx)}" rel="next"><span>{"Další" if cs else "Next"}</span><b>{inl(C[nx][0])}</b></a>' if nx else '')+'</nav>'
-        out[k]=(top(v,url(tw,k),v,1)+f'''<main id="obsah"><div class="chapter{' alarm' if al else ''}"><div class="container cols"><div class="intro"><p class="crumb"><a href="{vw['url']}#navody">{inl(u['all'])}</a> <span aria-hidden="true">›</span> {inl(grp[k])}</p><h1>{inl(h)}</h1><div class="text">{blocks(intro.splitlines(),ok)}</div>{'' if al else side}</div><div class="guide">{body}{'' if al else nav}</div></div></div>{f'<div class="container after">{nav}</div>' if al else ''}</main>
+        nav=f'<nav class="next" aria-label="{"Další návody" if cs else "More guides"}">'+(f'<a href="{url(v,pr)}" rel="prev"><span>{"Předchozí" if cs else "Previous"}</span><b>{inl(C[pr][0])}</b></a>' if pr else '')+(f'<a href="{url(v,nx)}" rel="next"><span>{"Další" if cs else "Next"}</span><b>{inl(C[nx][0])}</b></a>' if nx else '')+f'</nav><a class="back" href="{vw["url"]}#navody">{inl(u["all"])}</a>'
+        out[k]=(top(v,url(tw,k),v,1,pomoc=al)+f'''<main id="obsah"><div class="chapter{' alarm' if al else ''}"><div class="container cols"><div class="intro"><p class="crumb"><a href="{vw['url']}#navody">{inl(u['all'])}</a> <span aria-hidden="true">›</span> {inl(grp[k])}</p><h1>{inl(h)}</h1><div class="text">{blocks(intro.splitlines(),ok)}</div>{'' if al else side}</div><div class="guide">{body}{'' if al else nav}</div></div></div>{f'<div class="container after">{nav}</div>' if al else ''}</main>
 '''+foot(v),f"{h} | {t['h1']}",plain(intro.split('\n')[0])[:200] or t['desc'])
     # zdroje a upozornění
     out['zdroje']=(top(v,url(tw,'zdroje'),v,1)+f'''<main id="obsah"><section class="src"><div class="container two"><div class="head"><h1>{t['src']}</h1></div><div>{blocks(C['zdroje'][1].splitlines(),'~~')}</div></div></section>

@@ -54,7 +54,7 @@ try:
         ok(path+' odkazy uvnitř webu vedou na místo',not zl,zl)
         dv=dict(PARY)|{b_:a_ for a_,b_ in PARY}; ok(path+' druhý jazyk vede na stejnou stránku',g.locator('.top nav a[hreflang]').get_attribute('href')==dv[path])
         ab=g.evaluate('(()=>{const a=document.querySelector(".about"),w=document.querySelector(".who");return [a.innerText.trim(),a.getBoundingClientRect().bottom<=w.getBoundingClientRect().top+1]})()'); ok(path+' nad menu je věta, o čem web je',re.search('běžné lidi a menší firmy|ordinary people and small businesses',ab[0]) and ab[1],ab)
-        ok(path+' v menu je označená nejvýš jedna položka a pomoc je po ruce',g.locator('.who [aria-current]').count()==1 and g.evaluate('[...document.querySelectorAll(".who a,.who span")].filter(e=>getComputedStyle(e).boxShadow!=="none").length')==1 and g.locator('.top nav a').first.get_attribute('href') in POMOC)
+        ok(path+' v menu je označená nejvýš jedna položka a pomoc je po ruce',g.locator('.who [aria-current]').count()==1 and g.evaluate('[...document.querySelectorAll(".who a,.who span")].filter(e=>getComputedStyle(e).boxShadow!=="none").length')==1 and g.locator('.top nav a').last.get_attribute('href') in POMOC and (g.locator('.top nav .sos[aria-current]').count()==1)==(path in POMOC))
         for w in(320,390,768,1000,1280):
             g.set_viewport_size({'width':w,'height':800}); g.evaluate('document.querySelectorAll("details").forEach(d=>d.open=true)')
             x=g.evaluate("""[...document.querySelectorAll("header a,.who a,.who span,h1,h2,h3,.groups a > *,.ways b,.ways span,.btn,.next b,.side a")].filter(e=>e.getBoundingClientRect().width&&(e.getBoundingClientRect().right>innerWidth-8||e.getBoundingClientRect().left<8)).map(e=>e.textContent)"""); ok(f'{path} {w} px nic není uříznuté a nepřetéká',not x and g.evaluate('document.documentElement.scrollWidth')<=w,x)
@@ -78,6 +78,13 @@ try:
         ok(path+' součty minut sedí a návody jsou zavřené kromě pomoci',not sp and len(set(x[0] for x in kap))==len(kap)>=8,sp)
         g.goto(U+path); ok(path+' je tam, proč nebo pro koho web je, i upozornění',g.locator('.why p').count()==2 and g.locator('.why a[href$="#upozorneni"]').count()==1)
     for path in('/zdroje/','/en/sources/','/firmy/zdroje/','/en/business/sources/'): g.goto(U+path); ok(path+' zdroje i upozornění',g.locator('.legal p').count()==3 and g.locator('.src li a').count()>5)
+    for path in VSE:
+        v_=[]; g.goto(U+path)
+        for w in(320,360,390,1000,1280):
+            g.set_viewport_size({'width':w,'height':800}); v_.append(g.evaluate('document.querySelector(".top").offsetHeight'))
+        vid_=lambda s:g.locator(s).count()>0 and g.locator(s).first.is_visible()
+        sir=vid_('.top .all') and not vid_('.back'); g.set_viewport_size({'width':390,'height':800}); uz=not vid_('.top .all') and (vid_('.back')==(g.locator('.next').count()>0)) and g.evaluate('[...document.querySelectorAll(".top nav a")].filter(e=>e.offsetWidth).every(e=>e.offsetWidth>=44&&e.offsetHeight>=44)')
+        ok(path+' menu vpravo: jeden řádek, cesta k návodům na počítači nahoře a na mobilu dole',max(v_)<=66 and sir and uz,(v_,sir,uz))
     jm={x:open('dist'+x+'index.html').read().count('Martin Pošta') for x in VSE}; ok('jméno autora je jen jednou na úvodu a u zdrojů',all(v==(1 if x in UVOD or 'zdroje/' in x or 'sources/' in x else 0) for x,v in jm.items()),{x:v for x,v in jm.items() if v})
     for path in KROKY: g.goto(U+path); ok(path+' pět kroků a jedno pravidlo',g.locator('.five li').count()==5 and g.locator('.five .rule').count()==1)
     g.goto(U+'/zacni/'); g.locator('#k0').focus(); g.keyboard.press('Space'); ok('klávesnice odškrtne krok',g.inner_text('output')=='Hotovo 1 z 5')
