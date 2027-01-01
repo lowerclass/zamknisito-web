@@ -78,6 +78,7 @@ try:
         ok(path+' součty minut sedí a návody jsou zavřené kromě pomoci',not sp and len(set(x[0] for x in kap))==len(kap)>=8,sp)
         g.goto(U+path); ok(path+' je tam, proč nebo pro koho web je, i upozornění',g.locator('.why p').count()==2 and g.locator('.why a[href$="#upozorneni"]').count()==1)
     for path in('/zdroje/','/en/sources/','/firmy/zdroje/','/en/business/sources/'): g.goto(U+path); ok(path+' zdroje i upozornění',g.locator('.legal p').count()==3 and g.locator('.src li a').count()>5)
+    jm={x:open('dist'+x+'index.html').read().count('Martin Pošta') for x in VSE}; ok('jméno autora je jen jednou na úvodu a u zdrojů',all(v==(1 if x in UVOD or 'zdroje/' in x or 'sources/' in x else 0) for x,v in jm.items()),{x:v for x,v in jm.items() if v})
     for path in KROKY: g.goto(U+path); ok(path+' pět kroků a jedno pravidlo',g.locator('.five li').count()==5 and g.locator('.five .rule').count()==1)
     g.goto(U+'/zacni/'); g.locator('#k0').focus(); g.keyboard.press('Space'); ok('klávesnice odškrtne krok',g.inner_text('output')=='Hotovo 1 z 5')
     g.goto(U+'/en/start/'); ok('odškrtnutí platí i v angličtině',g.inner_text('output')=='1 of 5 done',g.inner_text('output'))

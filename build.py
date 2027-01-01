@@ -6,9 +6,9 @@ NEWS=json.load(open('novinky.json')); _ch=novinky.zkontroluj(NEWS)
 if _ch: sys.exit('Novinky neprošly: '+'; '.join(_ch))
 T={
 'cs':dict(name='Zamkni si to',title='Zamkni si to: jak zabezpečit Google, banku a iPhone',desc='Návody krok za krokem pro běžné lidi: Google účet, hesla, banka, podvodné odkazy, WhatsApp, iPhone a soukromí. Začni pěti kroky za 17 minut.',
- lead2='Projdi je popořadě. U většiny je odkaz na podrobný návod.',sos='Podvedli mě',skip='Přeskočit na obsah',five='Začni tady: 17 minut',cnt='Hotovo {} z 5',keep='Odškrtnuté kroky zůstanou jen v tvém prohlížeči. Časy jsou odhad.',mins=lambda n:f'{n} '+('minuta' if n==1 else 'minuty' if 1<n<5 else 'minut'),ok='Jak poznáš',src='Zdroje a ověření',by='Napsal a podepisuje Martin Pošta. Průvodce je nezávislý, Apple, Google ani banky se na něm nepodílely.',priv='Web nemá cookies ani měření návštěvnosti.',other='English',ol='en',part='cast',sub=dict(antivirus='Počítač a iPhone',vypadky='Fotky, hotovost, zásoby',myty='Šest rad ze sítí',telefonaty='Bankéř a policista',zpravy='Kurýr a bazar',stalo='Krádež, únik dat'),checked='Platí pro iPhone s iOS 27. Ověřeno 1. ledna 2027.',min='min',always='Platí vždycky:',nb='Nezávazná laická doporučení.'),
+ lead2='Projdi je popořadě. U většiny je odkaz na podrobný návod.',sos='Podvedli mě',skip='Přeskočit na obsah',five='Začni tady: 17 minut',cnt='Hotovo {} z 5',keep='Odškrtnuté kroky zůstanou jen v tvém prohlížeči. Časy jsou odhad.',mins=lambda n:f'{n} '+('minuta' if n==1 else 'minuty' if 1<n<5 else 'minut'),ok='Jak poznáš',src='Zdroje a ověření',autor='Napsal Martin Pošta.',by='Průvodce je nezávislý, Apple, Google ani banky se na něm nepodílely.',priv='Web nemá cookies ani měření návštěvnosti.',other='English',ol='en',part='cast',sub=dict(antivirus='Počítač a iPhone',vypadky='Fotky, hotovost, zásoby',myty='Šest rad ze sítí',telefonaty='Bankéř a policista',zpravy='Kurýr a bazar',stalo='Krádež, únik dat'),checked='Platí pro iPhone s iOS 27. Ověřeno 1. ledna 2027.',min='min',always='Platí vždycky:',nb='Nezávazná laická doporučení.'),
 'en':dict(name='Lock it down',title='Lock it down: secure your Google Account, bank and iPhone',desc='Step-by-step guides for ordinary people: Google Account, passwords, bank, scam links, WhatsApp, iPhone and privacy. Start with five steps in 17 minutes.',
- lead2='Go through them in order. Most have a link to a detailed guide.',sos='Scammed?',skip='Skip to content',five='Start here: 17 minutes',cnt='{} of 5 done',keep='Ticked steps stay only in your browser. Times are estimates.',mins=lambda n:f'{n} minute'+'s'*(n!=1),ok='How you know',src='Sources and checks',by='Written and signed by Martin Pošta. This guide is independent. Apple, Google and the banks had no part in it.',priv='This site has no cookies and no visitor tracking.',other='Česky',ol='cs',part='part',sub=dict(antivirus='Computer and iPhone',vypadky='Photos, cash, supplies',myty='Six tips from social media',telefonaty='Banker and police officer',zpravy='Courier and buyer',stalo='Theft, data leaks'),checked='For iPhones with iOS 27. Checked on 1 January 2027.',min='min',always='Always true:',nb='Non-binding advice from a layperson.')}
+ lead2='Go through them in order. Most have a link to a detailed guide.',sos='Scammed?',skip='Skip to content',five='Start here: 17 minutes',cnt='{} of 5 done',keep='Ticked steps stay only in your browser. Times are estimates.',mins=lambda n:f'{n} minute'+'s'*(n!=1),ok='How you know',src='Sources and checks',autor='Written by Martin Pošta.',by='This guide is independent. Apple, Google and the banks had no part in it.',priv='This site has no cookies and no visitor tracking.',other='Česky',ol='cs',part='part',sub=dict(antivirus='Computer and iPhone',vypadky='Photos, cash, supplies',myty='Six tips from social media',telefonaty='Banker and police officer',zpravy='Courier and buyer',stalo='Theft, data leaks'),checked='For iPhones with iOS 27. Checked on 1 January 2027.',min='min',always='Always true:',nb='Non-binding advice from a layperson.')}
 IDS=['start','google','hesla','banka','iphone','antivirus','soukromi','prohlizece','vypadky','myty','telefonaty','zpravy','whatsapp','stalo','zdroje','upozorneni']
 IDE=['start','google','passwords','bank','iphone','antivirus','privacy','browsers','outages','myths','calls','messages','whatsapp','help','sources','disclaimer']
 FS=['start','prihlaseni','pristupy','aplikace','zarizeni','ai','platby','lide','stalo','zdroje','upozorneni']
@@ -51,9 +51,9 @@ def top(v,twin,cur,sub=0,obsah='obsah'):
 <p class="about{' sub' if sub else ''}"><span class="container">{inl(WEB[lang])}</span></p>
 <nav class="who" aria-label="{t['who']}"><div class="container">{tabs(cur,lang,sub)}</div></nav></header>
 '''
-def foot(v):
+def foot(v,autor=0):
     lang=V[v]['lang']; t=T[v]
-    return f'<footer class="container foot"><strong>Martin Pošta</strong><div><p>{t["by"]} {t["priv"]}</p><p class="links"><a href="{FBU[lang]}">{t["fb"]["foot"]}</a> <a href="{url(v,"zdroje")}">{"Zdroje a upozornění" if lang=="cs" else "Sources and disclaimer"}</a></p></div></footer>'
+    return f'<footer class="container foot"><p>{t["autor"]+" " if autor else ""}{t["by"]} {t["priv"]}</p><p class="links"><a href="{FBU[lang]}">{t["fb"]["foot"]}</a> <a href="{url(v,"zdroje")}">{"Zdroje a upozornění" if lang=="cs" else "Sources and disclaimer"}</a></p></footer>'
 def pager(lang,k):
     N=len(NP); q=T[lang]['nw']
     if N<2: return ''
@@ -148,7 +148,7 @@ def site(v):
 <section class="guides container" id="navody"><h2>{inl(u['all'])}</h2><div class="groups n{len(u['groups'])}">{gr}</div></section>
 <section class="why container"><h2>{inl(wh)}</h2><div><p>{inl(wt)}</p><p class="note">{inl(t['checked'])} <a href="{url(v,'zdroje')}#upozorneni">{t['nb']}</a></p></div></section>
 </main>
-'''+foot(v),t['title'],t['desc'])
+'''+foot(v,1),t['title'],t['desc'])
     # pět kroků
     c=C['start'][1]; steps=re.findall(r'^\d+\. \*\*(.+?) \((.+?)\)\.\*\* (.+)$',c,re.M); assert len(steps)==5
     rule=re.search(r'^(.+?): \*\*(.+?)\*\*$|^(.+?)\*\*(.+?)\*\*$',c.splitlines()[-1]).group(2); rule=rule[0].upper()+rule[1:]
@@ -181,7 +181,7 @@ def site(v):
     # zdroje a upozornění
     out['zdroje']=(top(v,url(tw,'zdroje'),v,1)+f'''<main id="obsah"><section class="src"><div class="container two"><div class="head"><h1>{t['src']}</h1></div><div>{blocks(C['zdroje'][1].splitlines(),'~~')}</div></div></section>
 <section class="src legal" id="upozorneni"><div class="container two"><div class="head"><h2>{inl(C['upozorneni'][0])}</h2></div><div>{blocks(C['upozorneni'][1].splitlines(),'~~')}</div></div></section></main>
-'''+foot(v),f"{t['src']} | {t['h1']}",plain(C['zdroje'][1].splitlines()[0])[:200])
+'''+foot(v,1),f"{t['src']} | {t['h1']}",plain(C['zdroje'][1].splitlines()[0])[:200])
     return out
 def feedback(lang):
     global LANG; LANG=lang; t=T[lang]; q=t['fb']; ol='en' if lang=='cs' else 'cs'
