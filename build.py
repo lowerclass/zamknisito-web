@@ -6,9 +6,9 @@ NEWS=json.load(open('novinky.json')); _ch=novinky.zkontroluj(NEWS)
 if _ch: sys.exit('Novinky neprošly: '+'; '.join(_ch))
 T={
 'cs':dict(name='Zamkni si to',title='Zamkni si to: jak zabezpečit Google, banku a iPhone',desc='Návody krok za krokem pro běžné lidi: Google účet, hesla, banka, podvodné odkazy, WhatsApp, iPhone a soukromí. Začni pěti kroky za 17 minut.',
- lead='Tady si krok za krokem zabezpečíš telefon, e-mail a banku. A zjistíš, co dělat, když tě někdo podvede.',lead2='Nemusíš rozumět technice. Začni pěti kroky.',go='Projít návody',sos='Podvedli mě',skip='Přeskočit na obsah',five='Začni tady: 17 minut',cnt='Hotovo {} z 5',keep='Odškrtnuté kroky zůstanou jen v tvém prohlížeči. Časy jsou odhad.',mins=lambda n:f'{n} '+('minuta' if n==1 else 'minuty' if 1<n<5 else 'minut'),ok='Jak poznáš',src='Zdroje a ověření',by='Napsal a podepisuje Martin Pošta. Průvodce je nezávislý, Apple, Google ani banky se na něm nepodílely.',priv='Web nemá cookies ani měření návštěvnosti.',other='English',ol='en',part='cast',sub=dict(antivirus='Počítač a iPhone',vypadky='Fotky, hotovost, zásoby',myty='Šest rad ze sítí',telefonaty='Bankéř a policista',zpravy='Kurýr a bazar',stalo='Krádež, únik dat'),checked='Platí pro iPhone s iOS 27. Ověřeno 1. ledna 2027.',min='min',always='Platí vždycky:',nb='Nezávazná laická doporučení.'),
+ lead2='Projdi je popořadě. U většiny je odkaz na podrobný návod.',sos='Podvedli mě',skip='Přeskočit na obsah',five='Začni tady: 17 minut',cnt='Hotovo {} z 5',keep='Odškrtnuté kroky zůstanou jen v tvém prohlížeči. Časy jsou odhad.',mins=lambda n:f'{n} '+('minuta' if n==1 else 'minuty' if 1<n<5 else 'minut'),ok='Jak poznáš',src='Zdroje a ověření',by='Napsal a podepisuje Martin Pošta. Průvodce je nezávislý, Apple, Google ani banky se na něm nepodílely.',priv='Web nemá cookies ani měření návštěvnosti.',other='English',ol='en',part='cast',sub=dict(antivirus='Počítač a iPhone',vypadky='Fotky, hotovost, zásoby',myty='Šest rad ze sítí',telefonaty='Bankéř a policista',zpravy='Kurýr a bazar',stalo='Krádež, únik dat'),checked='Platí pro iPhone s iOS 27. Ověřeno 1. ledna 2027.',min='min',always='Platí vždycky:',nb='Nezávazná laická doporučení.'),
 'en':dict(name='Lock it down',title='Lock it down: secure your Google Account, bank and iPhone',desc='Step-by-step guides for ordinary people: Google Account, passwords, bank, scam links, WhatsApp, iPhone and privacy. Start with five steps in 17 minutes.',
- lead='Secure your phone, email and bank here, step by step. And find out what to do if someone scams you.',lead2='You do not need to be good with technology. Start with five steps.',go='See the guides',sos='Scammed?',skip='Skip to content',five='Start here: 17 minutes',cnt='{} of 5 done',keep='Ticked steps stay only in your browser. Times are estimates.',mins=lambda n:f'{n} minute'+'s'*(n!=1),ok='How you know',src='Sources and checks',by='Written and signed by Martin Pošta. This guide is independent. Apple, Google and the banks had no part in it.',priv='This site has no cookies and no visitor tracking.',other='Česky',ol='cs',part='part',sub=dict(antivirus='Computer and iPhone',vypadky='Photos, cash, supplies',myty='Six tips from social media',telefonaty='Banker and police officer',zpravy='Courier and buyer',stalo='Theft, data leaks'),checked='For iPhones with iOS 27. Checked on 1 January 2027.',min='min',always='Always true:',nb='Non-binding advice from a layperson.')}
+ lead2='Go through them in order. Most have a link to a detailed guide.',sos='Scammed?',skip='Skip to content',five='Start here: 17 minutes',cnt='{} of 5 done',keep='Ticked steps stay only in your browser. Times are estimates.',mins=lambda n:f'{n} minute'+'s'*(n!=1),ok='How you know',src='Sources and checks',by='Written and signed by Martin Pošta. This guide is independent. Apple, Google and the banks had no part in it.',priv='This site has no cookies and no visitor tracking.',other='Česky',ol='cs',part='part',sub=dict(antivirus='Computer and iPhone',vypadky='Photos, cash, supplies',myty='Six tips from social media',telefonaty='Banker and police officer',zpravy='Courier and buyer',stalo='Theft, data leaks'),checked='For iPhones with iOS 27. Checked on 1 January 2027.',min='min',always='Always true:',nb='Non-binding advice from a layperson.')}
 IDS=['start','google','hesla','banka','iphone','antivirus','soukromi','prohlizece','vypadky','myty','telefonaty','zpravy','whatsapp','stalo','zdroje','upozorneni']
 IDE=['start','google','passwords','bank','iphone','antivirus','privacy','browsers','outages','myths','calls','messages','whatsapp','help','sources','disclaimer']
 FS=['start','prihlaseni','pristupy','aplikace','zarizeni','ai','platby','lide','stalo','zdroje','upozorneni']
@@ -20,9 +20,9 @@ V={'cs':dict(lang='cs',md='cs.md',key=IDS,ids=IDS,pre='',url='/',twin='en',other
 'enf':dict(lang='en',md='en-firma.md',key=FE and FS,ids=FE,pre='business-',url='/en/business/',twin='csf',other='en')}
 T['cs'].update(h1='Zamkni si to',tab='Pro tebe',who='Pro koho je průvodce'); T['en'].update(h1='Lock it down',tab='For you',who='Who the guide is for')
 T['cs'].update(fb=dict(id='napis',h='Máš nápad nebo jsi našel chybu?',p='Napiš mi, co je nejasné, co nesedí nebo co tu chybí.',warn='Když tě někdo právě podvedl, nepiš sem. Volej do banky a na 158.',msg='Tvoje připomínka',mail='E-mail, jen když chceš odpověď',trap='Tohle pole nech prázdné',send='Odeslat připomínku',
- priv='Nepiš sem hesla, kódy ani čísla karet. Zprávu uvidím já, uloží se u služby Netlify, na které web běží. Až ji vyřídím, smažu ji.',prev='Tohle je náhled, zpráva se neodeslala. Formulář funguje až na webu.',act='/dekuji/',form='pripominky-cesky',foot='Napiš mi připomínku'))
+ priv='Nepiš sem hesla, kódy ani čísla karet. Zprávu uvidím já, uloží se u služby Netlify, na které web běží. Až ji vyřídím, smažu ji.',act='/dekuji/',form='pripominky-cesky',foot='Napiš mi připomínku'))
 T['en'].update(fb=dict(id='feedback',h='Have an idea or found a mistake?',p='Tell me what is unclear, what is wrong or what is missing.',warn='If someone has just scammed you, do not write here. Call your bank and the police.',msg='Your comment',mail='Email, only if you want a reply',trap='Leave this field empty',send='Send comment',
- priv='Do not write passwords, codes or card numbers here. I will read the message. It is stored with Netlify, the service that runs this site. I will delete it once it is dealt with.',prev='This is a preview, the message was not sent. The form works on the live site.',act='/en/thanks/',form='pripominky-anglicky',foot='Send me a comment'))
+ priv='Do not write passwords, codes or card numbers here. I will read the message. It is stored with Netlify, the service that runs this site. I will delete it once it is dealt with.',act='/en/thanks/',form='pripominky-anglicky',foot='Send me a comment'))
 T['cs'].update(nw=dict(id='novinky',h='Novinky',p='Nové hrozby a co s nimi udělat. Přehled sestavuje umělá inteligence z uvedených zdrojů.',do='Co udělat:',src='Zdroje:',src1='Zdroj:',go='Otevřít návod',all='Všechny novinky',lead='Nové hrozby a co s nimi udělat.',newer='Novější',older='Starší',page='Strana',of='z',pages='Stránky novinek',title='Novinky: nové hrozby a co s nimi udělat'))
 T['en'].update(nw=dict(id='news',h='News',p='New threats and what to do about them. Artificial intelligence compiles this overview from the sources listed.',do='What to do:',src='Sources:',src1='Source:',go='Open the guide',all='All news',lead='New threats and what to do about them.',newer='Newer',older='Older',page='Page',of='of',pages='News pages',title='News: new threats and what to do about them'))
 MES='ledna února března dubna května června července srpna září října listopadu prosince'.split(); MON='January February March April May June July August September October November December'.split()
@@ -34,21 +34,32 @@ def when(n,lang):
     y,m,d=map(int,n['datum'].split('-')); w=f'{d}. {MES[m-1]} {y}' if lang=='cs' else f'{d} {MON[m-1]} {y}'
     return f'<time datetime="{n["datum"]}">{w}</time>'
 def slug(n,lang): return lang+'-'+re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',n[lang]['nadpis']).encode('ascii','ignore').decode().lower()).strip('-')
-def article(n,lang,home):
+def article(n,lang):
     q=T[lang]['nw']; x=n[lang]; z=', '.join(f'<a href="{html.escape(u)}" rel="noopener">{html.escape(a)}</a>' for a,u in n['zdroje'])
-    vw=V[lang]; a=home+'#'+(vw['pre'] if not home else '')+vw['ids'][vw['key'].index(n['navod'])]
+    a=url(lang,n['navod'])
     return f'<article id="{slug(n,lang)}"><p class="when">{when(n,lang)}</p><h2>{inl(x["nadpis"])}</h2><p>{inl(x["co"])}</p><p><b>{q["do"]}</b> {inl(x["udelej"])} <a href="{a}">{q["go"]}</a></p><p class="from">{q["src"] if len(n["zdroje"])>1 else q["src1"]} {z}</p></article>'
-def tabs(cur,lang,prev):
+def tabs(cur,lang,sub=0):
     o=''
     for k,lb,u in((lang,T[lang]['tab'],V[lang]['url']),(lang+'f',T[lang+'f']['tab'],V[lang+'f']['url']),(lang+'n1',T[lang]['nw']['h'],NU[lang])):
-        o+=f'<span aria-current="page" tabindex="-1">{lb}</span>' if k==cur else f'<button type="button" data-to="{k}">{lb}</button>' if prev else f'<a href="{u}">{lb}</a>'
+        o+=f'<span aria-current="page">{lb}</span>' if k==cur and not sub else f'<a href="{u}"{' aria-current="true"' if k==cur else ''}>{lb}</a>'
     return o
-def pager(lang,k,prev):
+def top(v,twin,cur,sub=0,obsah='obsah'):
+    """záhlaví: značka, pomoc, druhý jazyk; pod ním o čem web je a hlavní menu"""
+    lang=V[v]['lang']; t=T[v]; ol='en' if lang=='cs' else 'cs'
+    return f'''<a class="skip" href="#{obsah}">{t['skip']}</a>
+<header class="mast"><div class="top"><div class="container"><a class="mark" href="{V[lang]['url']}">{t['name']}</a><nav aria-label="{'Hlavní' if lang=='cs' else 'Main'}"><a href="{url(v,'stalo')}">{t['sos']}</a><a href="{twin}" hreflang="{ol}" lang="{ol}">{t['other']}</a></nav></div></div>
+<p class="about{' sub' if sub else ''}"><span class="container">{inl(WEB[lang])}</span></p>
+<nav class="who" aria-label="{t['who']}"><div class="container">{tabs(cur,lang,sub)}</div></nav></header>
+'''
+def foot(v):
+    lang=V[v]['lang']; t=T[v]
+    return f'<footer class="container foot"><strong>Martin Pošta</strong><div><p>{t["by"]} {t["priv"]}</p><p class="links"><a href="{FBU[lang]}">{t["fb"]["foot"]}</a> <a href="{url(v,"zdroje")}">{"Zdroje a upozornění" if lang=="cs" else "Sources and disclaimer"}</a></p></div></footer>'
+def pager(lang,k):
     N=len(NP); q=T[lang]['nw']
     if N<2: return ''
-    def a(i,lb,c='',lab=''): 
+    def a(i,lb,c='',lab=''):
         lab=f' aria-label="{lab}"' if lab else ''
-        return f'<button type="button" data-to="{lang}n{i}"{c}{lab}>{lb}</button>' if prev else f'<a href="{nurl(lang,i)}"{c}{lab}>{lb}</a>'
+        return f'<a href="{nurl(lang,i)}"{c}{lab}>{lb}</a>'
     o=a(k-1,q['newer'],' class="step"') if k>1 else ''; last=0
     for i in range(1,N+1):
         if i in(1,N) or abs(i-k)<2:
@@ -56,23 +67,38 @@ def pager(lang,k,prev):
             o+=f'<span class="now" aria-current="page">{i}</span>' if i==k else a(i,i,'',f'{q["page"]} {i}'); last=i
     if k<N: o+=a(k+1,q['older'],' class="step"')
     return f'<nav class="pages" aria-label="{q["pages"]}">{o}</nav>'
-def newspage(lang,k,prev):
-    global LANG; LANG=lang; t=T[lang]; q=t['nw']; vw=V[lang]; en='en' if lang=='cs' else 'cs'; home='' if prev else vw['url']; m=f'{lang}n{k}'
-    sw=f'<button type="button" data-to="{en}n{k}" lang="{en}">{t["other"]}</button>' if prev else f'<a href="{nurl(en,k)}" hreflang="{en}" lang="{en}">{t["other"]}</a>'
-    mark=f'<button type="button" class="mark" data-to="{lang}">{t["name"]}</button>' if prev else f'<a class="mark" href="{home}">{t["name"]}</a>'
-    p=vw['pre'] if prev else ''; sos=vw['ids'][vw['key'].index('stalo')]
-    return f'''<a class="skip" href="#{m}-obsah">{t['skip']}</a>
-<header class="top"><div class="container">{mark}<nav aria-label="{'Hlavní' if lang=='cs' else 'Main'}"><a href="{home}#{p}{sos}">{t['sos']}</a>{sw}</nav></div></header>
-<nav class="who" aria-label="{t['who']}"><div class="container">{tabs(lang+'n1' if k==1 else '',lang,prev)}</div></nav>
-<main id="{m}-obsah"><section class="ch news"><div class="container two"><div class="head"><h1>{q['h']}</h1><p>{inl(q['p'])}</p>{f'<p>{q["page"]} {k} {q["of"]} {len(NP)}</p>' if len(NP)>1 else ''}</div><div>{''.join(article(n,lang,home) for n in NP[k-1])}{pager(lang,k,prev)}</div></div></section></main>
-<footer class="container foot"><strong>Martin Pošta</strong><p>{t["priv"]} <a href="{home}#{p}{t['fb']['id']}">{t['fb']['foot']}</a></p></footer>'''
+def newspage(lang,k):
+    global LANG; LANG=lang; q=T[lang]['nw']; en='en' if lang=='cs' else 'cs'
+    return top(lang,nurl(en,k),lang+'n1',k>1)+f'''<main id="obsah"><section class="ch news"><div class="container two"><div class="head"><h1>{q['h']}</h1><p>{inl(q['p'])}</p>{f'<p>{q["page"]} {k} {q["of"]} {len(NP)}</p>' if len(NP)>1 else ''}</div><div>{''.join(article(n,lang) for n in NP[k-1])}{pager(lang,k)}</div></div></section></main>
+'''+foot(lang)
 def ntitle(lang,k): return f'{T[lang]["nw"]["title"]}'+(f', {T[lang]["nw"]["page"].lower()} {k}' if k>1 else '')
 T['csf']={**T['cs'],**dict(h1='Zamkni firmu',tab='Pro firmu',title='Zamkni firmu: základní zabezpečení pro menší firmy',desc='Bezpečnost pro menší firmy bez vlastního ajťáka: přihlašování, přístupy, aplikace, AI, falešné platby a co dělat po útoku. Začni pěti kroky.',
- lead='Tady krok za krokem ochráníš menší firmu před podvodníky a hackery. A zjistíš, co dělat po útoku.',lead2='Začni pěti kroky, dva zvládneš ještě dnes.',sos='Napadli nás',five='Začni tady: pět kroků',keep='Odškrtnuté kroky zůstanou jen v tvém prohlížeči.',checked='Ověřeno 1. ledna 2027.',
+ lead2='Projdi je popořadě. První dva zvládneš ještě dnes.',sos='Napadli nás',five='Začni tady: pět kroků',keep='Odškrtnuté kroky zůstanou jen v tvém prohlížeči.',checked='Ověřeno 1. ledna 2027.',
  sub=dict(prihlaseni='Druhý krok, hesla',pristupy='Odchody, soubory',aplikace='Seznam schválených',zarizeni='Aktualizace, wi-fi',ai='Data, asistenti',platby='Šéf, faktura',lide='Pravidla, školení',stalo='Co udělat hned'))}
 T['enf']={**T['en'],**dict(h1='Lock down your business',tab='For business',title='Lock down your business: basic security for small companies',desc='Security for small businesses without an IT person: sign-in, access, apps, AI, fake payments and what to do after an attack. Start with five steps.',
- lead='Protect your small business from hackers and scams, step by step. And see what to do after an attack.',lead2='Start with five steps. You can do two of them today.',sos='Attacked?',five='Start here: five steps',keep='Ticked steps stay only in your browser.',checked='Checked on 1 January 2027.',
+ lead2='Go through them in order. You can do the first two today.',sos='Attacked?',five='Start here: five steps',keep='Ticked steps stay only in your browser.',checked='Checked on 1 January 2027.',
  sub=dict(prihlaseni='Second step, passwords',pristupy='Leavers, files',aplikace='Approved list',zarizeni='Updates, wi-fi',ai='Data, assistants',platby='Boss, invoice',lide='Rules, training',stalo='What to do right away'))}
+WEB={'cs':'Srozumitelné návody pro běžné lidi a menší firmy, jak si zabezpečit telefon, účty a peníze a nenaletět podvodníkům.',
+'en':'Plain guides for ordinary people and small businesses to securing phones, accounts and money, and avoiding scams.'}
+# adresy stránek; co tu není, má adresu podle svého id
+SL={'start':('zacni','start'),'vypadky':('zalohy','backups'),'stalo':('podvedli-me','scammed'),'zdroje':('zdroje','sources'),'upozorneni':('zdroje','sources')}
+SLF={**SL,'stalo':('napadli-nas','attacked')}
+FBU={'cs':'/pripominky/','en':'/en/feedback/'}
+def url(v,k):
+    vw=V[v]; m=(SLF if v.endswith('f') else SL).get(k); return vw['url']+(m[vw['lang']=='en'] if m else vw['ids'][vw['key'].index(k)])+'/'
+U4=dict(
+cs=dict(h='Co potřebuješ?',p='Vyber si, co teď řešíš. Nemusíš rozumět technice.',all='Všechny návody',why='Proč to vzniklo',
+ ways=[('start','Chci to nejdůležitější','Pět kroků za 17 minut, které zamknou telefon, e-mail a banku. Odškrtáváš je a vidíš, co ještě zbývá.'),('zpravy','Je tahle zpráva podvod?','Podle čeho poznáš falešnou zprávu, kurýra, kupce z bazaru nebo QR kód a co s nimi udělat.'),('stalo','Někdo mě právě podvedl','Co udělat hned, když jsi poslal peníze, řekl někomu kód, zadal údaje na falešné stránce nebo ti ukradli telefon.')],
+ groups=[('Účty a hesla',['google','hesla','whatsapp']),('Telefon a počítač',['iphone','soukromi','prohlizece','antivirus']),('Peníze a domácnost',['banka','vypadky']),('Podvody',['telefonaty','zpravy','myty','stalo'])]),
+en=dict(h='What do you need?',p='Pick one. You do not need to be good with technology.',all='All guides',why='Why this exists',
+ ways=[('start','I want the essentials','Five steps in 17 minutes that lock your phone, email and bank. Tick them off and see what is left.'),('zpravy','Is this message a scam?','How to recognise a fake message, courier, buyer or QR code, and what to do.'),('stalo','I have just been scammed','What to do right away if you sent money, told someone a code or had your phone stolen.')],
+ groups=[('Accounts and passwords',['google','hesla','whatsapp']),('Phone and computer',['iphone','soukromi','prohlizece','antivirus']),('Money and home',['banka','vypadky']),('Scams',['telefonaty','zpravy','myty','stalo'])]),
+csf=dict(h='Co ve firmě řešíš?',p='Návody pro menší firmy, které nemají vlastního ajťáka.',all='Všechny návody',
+ ways=[('start','Chceme začít','Pět kroků, které firmu ochrání nejvíc. Dva z nich zvládneš ještě dnes, i bez ajťáka.'),('platby','Je tahle platba v pořádku?','Jak ověřit fakturu s novým číslem účtu nebo naléhavou žádost od šéfa, než peníze odejdou.'),('stalo','Právě nás napadli','Koho zavolat a co udělat hned, když odešly peníze, někdo je ve firemním účtu nebo unikla data.')],
+ groups=[('Nastav firmu',['prihlaseni','pristupy','aplikace','zarizeni','ai']),('Podvody a lidé',['platby','lide','stalo'])]),
+enf=dict(h='What do you need?',p='For small businesses without an IT person.',all='All guides',
+ ways=[('start','We want to start','Five steps that protect your business the most. You can do two of them today.'),('platby','Is this payment genuine?','How to check an invoice with a new account number or an urgent request from the boss.'),('stalo','We have been attacked','Who to call and what to do first if money has left, an account is hacked or data has leaked.')],
+ groups=[('Set up your business',['prihlaseni','pristupy','aplikace','zarizeni','ai']),('Scams and people',['platby','lide','stalo'])]))
 def inl(s):
     s=html.escape(s,quote=False).replace('→','›')  # šipka v písmu není, kreslilo by ji cizí písmo
     s=re.sub(r'\[(.+?)\]\((.+?)\)',r'<a href="\2" rel="noopener">\1</a>',s)
@@ -98,76 +124,82 @@ def blocks(ls,ok):
     return '\n'.join(o)
 def split(s,m):
     p=re.split(rf'^{m} (.+)$',s,flags=re.M); return p[0].strip(),list(zip(p[1::2],[x.strip() for x in p[2::2]]))
-def page(v,pre='',prev=0):
-    global LANG; vw=V[v]; lang=LANG=vw['lang']; t=T[v]; IDS=vw['key']; ids=[pre+x for x in vw['ids']]; firm=v.endswith('f')
-    src=open(vw['md']).read()
-    if firm: src+='\n'+re.search(r'(?ms)^## (Upozornění|Disclaimer)$.*',open(lang+'.md').read()).group(0)
-    parts=re.findall(r'(?m)^# (\d\. .+)\n\n(.+)\n\n(?=## (.+)$)',src); assert len(parts)==2
-    src=re.sub(r'(?m)^# \d\. .+\n\n.+\n\n',"",src); top,chs=split(src,'##'); I=dict(zip(IDS,range(len(IDS)))); assert len(chs)==len(IDS)
-    P={[h for h,_ in chs].index(f):(n+1,h,d) for n,(h,d,f) in enumerate(parts)}
-    steps=re.findall(r'^\d+\. \*\*(.+?) \((.+?)\)\.\*\* (.+)$',chs[0][1],re.M); assert len(steps)==5
-    rule=re.search(r'^(.+?): \*\*(.+?)\*\*$|^(.+?)\*\*(.+?)\*\*$',chs[0][1].splitlines()[-1]).group(2); rule=rule[0].upper()+rule[1:]
-    wh,wt=re.search(r'^\*\*(.+?):\*\* (.+)$',top,re.M).groups()
-    short=[re.split(r'(?<=\.) (?=[A-ZČŘŠŽÚ])',inl(d)) for *_,d in steps]
-    pick=[0,0,0,0,0]
-    LK={0:'platby',2:'pristupy',3:'prihlaseni',4:'aplikace'} if firm else {1:'iphone',2:'google',3:'banka'}
-    link=lambda i:'' if i not in LK else f' <a href="#{ids[I[LK[i]]]}">{"Návod" if lang=="cs" else "Guide"}</a>'
-    li=''.join(f'<li><label><input type="checkbox" id="{pre}k{i}"><span><b>{inl(n)}</b><span class="d">{short[i][0]}{link(i)}</span></span><span class="t">{m if firm else m.split()[0]+' '+t["min"]}</span></label></li>' for i,(n,m,d) in enumerate(steps))
-    o=f'''<a class="skip" href="#{ids[1]}">{t['skip']}</a>
-<header class="top"><div class="container"><a class="mark" href="#{pre}top">{t['name']}</a><nav aria-label="{'Hlavní' if lang=='cs' else 'Main'}"><a href="#{ids[I['stalo']]}">{t['sos']}</a>@@SW@@</nav></div></header>
-<nav class="who" aria-label="{t['who']}"><div class="container">@@WHO@@</div></nav>
-<main id="{pre}top">
-<section class="hero"><div class="say"><h1>{t['h1']}</h1><p class="lead">{inl(t['lead'])}</p><p>{inl(t['lead2'])}</p><div class="why"><h2>{inl(wh)}</h2><p>{inl(wt)}</p></div><div class="acts"><a class="btn" href="#{pre}toc">{t['go']}</a></div><p class="note">{inl(t['checked'])} <a href="#{ids[I['upozorneni']]}">{t['nb']}</a></p></div>
-<div class="five field" data-k="{'zamkni-firmu' if firm else 'zamkni-si-to'}" id="{ids[0]}"><div class="count"><h2>{t['five']}</h2><output data-f="{t['cnt']}">{t['cnt'].format(0)}</output></div><ol>{li}</ol><p class="note">{t['keep']}</p><p class="rule"><span>{t['always']}</span> <b>{inl(rule)}</b></p></div></section>
-'''
-    toc='';body=''
-    for k,(h,c) in enumerate(chs[1:I['stalo']],1):
-        if k in P:
-            n,ph,pd=P[k]; toc+=('</ol></div>' if n>1 else '')+f'<div><h2><a href="#{pre}{t["part"]}-{n}">{inl(ph)}</a></h2><ol>'
-            body+=f'<section class="part" id="{pre}{t["part"]}-{n}"><div class="container"><h2>{inl(ph)}</h2><p class="lead">{inl(pd)}</p></div></section>\n'
-        intro,gs=split(c,'###')
-        tot=sum(int(x) for g,_ in gs for x in re.findall(r'\((\d+) ',g))
-        toc+=f'<li><a href="#{ids[k]}"><b>{inl(h)}</b><span>{t["mins"](tot) if tot else t["sub"][IDS[k]]}</span></a></li>'
-        ip=blocks(intro.splitlines(),t['ok'])
-        if k==I.get('myty'):
+def load(v):
+    vw=V[v]; firm=v.endswith('f'); src=open(vw['md']).read()
+    if firm: src+='\n'+re.search(r'(?ms)^## (Upozornění|Disclaimer)$.*',open(vw['lang']+'.md').read()).group(0)
+    src=re.sub(r'(?m)^# \d\. .+\n\n.+\n\n','',src); topt,chs=split(src,'##'); assert len(chs)==len(vw['key'])
+    C=dict(zip(vw['key'],chs)); N={C[k][0]:url(v,k) for k in C if k not in('start','google','banka','zdroje','upozorneni') and len(C[k][0])>11}
+    rx=re.compile('('+'|'.join(map(re.escape,sorted(N,key=len,reverse=True)))+r')(?![^\[\n]*\])')
+    for k in C: C[k]=(C[k][0],'\n'.join(l if l.startswith('#') else rx.sub(lambda m:f'[{m[0]}]({N[m[0]]})',l) for l in C[k][1].splitlines()))  # zmínka o jiné kapitole je odkaz
+    return topt,C
+def site(v):
+    """vrátí všechny stránky jednoho pohledu: klíč, obsah, titulek, popis"""
+    global LANG; vw=V[v]; lang=LANG=vw['lang']; t=T[v]; u=U4[v]; firm=v.endswith('f'); tw=vw['twin']; topt,C=load(v); out={}
+    cs=lang=='cs'; order=[k for _,g in u['groups'] for k in g]; grp={k:n for n,g in u['groups'] for k in g}
+    mins=lambda k:sum(int(x) for g,_ in split(C[k][1],'###')[1] for x in re.findall(r'\((\d+) ',g))
+    note=lambda k:f'{mins(k)} min' if mins(k) else ''
+    plain=lambda s:re.sub(r'\[(.+?)\]\(.+?\)|\*\*',lambda m:m[1] or '',s)
+    # úvod
+    wh,wt=re.search(r'^\*\*(.+?):\*\* (.+)$',topt,re.M).groups()
+    ways=''.join(f'<li><a class="{c}" href="{url(v,k)}"><b>{inl(a)}</b><span>{inl(b)}</span></a></li>' for c,(k,a,b) in zip(('blue','ink','red'),u['ways']))
+    gr=''.join(f'<section><h3>{inl(n)}</h3><ul>'+''.join(f'<li><a href="{url(v,k)}"><b>{inl(C[k][0])}</b><span>{note(k)}</span></a></li>' for k in g)+'</ul></section>' for n,g in u['groups'])
+    out['']=(top(v,V[tw]['url'],v)+f'''<main id="obsah">
+<section class="home container"><h1>{inl(u['h'])}</h1><p class="lead">{inl(u['p'])}</p><ul class="ways">{ways}</ul></section>
+<section class="guides container" id="navody"><h2>{inl(u['all'])}</h2><div class="groups n{len(u['groups'])}">{gr}</div></section>
+<section class="why container"><h2>{inl(wh)}</h2><div><p>{inl(wt)}</p><p class="note">{inl(t['checked'])} <a href="{url(v,'zdroje')}#upozorneni">{t['nb']}</a></p></div></section>
+</main>
+'''+foot(v),t['title'],t['desc'])
+    # pět kroků
+    c=C['start'][1]; steps=re.findall(r'^\d+\. \*\*(.+?) \((.+?)\)\.\*\* (.+)$',c,re.M); assert len(steps)==5
+    rule=re.search(r'^(.+?): \*\*(.+?)\*\*$|^(.+?)\*\*(.+?)\*\*$',c.splitlines()[-1]).group(2); rule=rule[0].upper()+rule[1:]
+    LK={0:('platby',2),2:('pristupy',1),3:('prihlaseni',1),4:('aplikace',2)} if firm else {1:('iphone',1),2:('google',1),3:('banka',1)}
+    link=lambda i:'' if i not in LK else f' <a href="{url(v,LK[i][0])}#navod-{LK[i][1]}">{"Návod" if cs else "Guide"}</a>'
+    li=''.join(f'<li><label><input type="checkbox" id="k{i}"><span><b>{inl(n)}</b><span class="d">{re.split(r"(?<=[.]) (?=[A-ZČŘŠŽÚ])",inl(d))[0]}{link(i)}</span></span><span class="t">{m if firm else m.split()[0]+" min"}</span></label></li>' for i,(n,m,d) in enumerate(steps))
+    out['start']=(top(v,url(tw,'start'),v,1)+f'''<main id="obsah"><section class="hero"><div class="say"><p class="crumb"><a href="{vw['url']}">{inl(u['all'])}</a></p><h1>{inl(t['five'])}</h1><p class="lead">{inl(t['lead2'])}</p><p>{inl(t['keep'])}</p></div>
+<div class="five field" data-k="{'zamkni-firmu' if firm else 'zamkni-si-to'}"><div class="count"><h2>{'Pět kroků' if cs else 'Five steps'}</h2><output data-f="{t['cnt']}">{t['cnt'].format(0)}</output></div><ol>{li}</ol><p class="rule"><span>{t['always']}</span> <b>{inl(rule)}</b></p></div></section></main>
+'''+foot(v),f"{t['five']} | {t['h1']}",t['lead2']+' '+t['keep'])
+    # kapitoly
+    for n,k in enumerate(order):
+        h,c=C[k]; intro,gs=split(c,'###'); al=k=='stalo'; ok='~~' if al else t['ok']
+        side=f'<nav class="side" aria-label="{u["all"]}">'+''.join(f'<p>{inl(gn)}</p><ul>'+''.join(f'<li><a href="{url(v,x)}"{" aria-current=\"page\"" if x==k else ""}>{inl(C[x][0])}</a></li>' for x in g)+'</ul>' for gn,g in u['groups'])+'</nav>'
+        if k=='myty':
             ms=''
             for g,b in gs:
-                ps=[x for x in b.splitlines() if x.strip()]
-                v,rest=re.match(r'\*\*(.+?)\.\*\* (.+)',ps[0]).groups()
-                good=v in('Pravda','True','Nech je zapnutá','Leave it on'); ps[0]=rest
-                ms+=f'<article class="myth"><h3>{inl(g)}</h3><p class="v{"" if good else " no"}">{v}</p>{blocks(ps,"~~")}</article>'
-            body+=f'<section class="ch" id="{ids[k]}"><div class="container"><div class="wide"><h2>{inl(h)}</h2>{ip}</div><div class="myths">{ms}</div></div></section>\n'; continue
-        ds=''
-        for n,(g,b) in enumerate(gs):
-            m=re.match(r'(.+?) \((.+?)\)$',g); nm,tm=m.groups() if m else (g,'')
-            op=' open' if n==0 else ''
-            ds+=f'<details{op}><summary><h3>{inl(nm)}</h3>{"<span class=t>"+inl(tm)+"</span>" if tm else ""}</summary><div class="body">{blocks(b.splitlines(),t["ok"])}</div></details>\n'
-        body+=f'<section class="ch" id="{ids[k]}"><div class="container two"><div class="head"><h2>{inl(h)}</h2>{ip}</div><div>{ds}</div></div></section>\n'
-    o+=f'<section class="toc" id="{pre}toc"><div class="container">{toc}<li><a href="#{ids[I["stalo"]]}"><b>{inl(chs[I["stalo"]][0])}</b><span>{t["sub"]["stalo"]}</span></a></li></ol></div></div></section>\n'+body
-    h,c=chs[I['stalo']]; intro,gs=split(c,'###')
-    ds=''.join(f'<details{" open" if n==0 else ""}><summary><h3>{inl(g)}</h3></summary><div class="body">{blocks(b.splitlines(),"~~")}</div></details>\n' for n,(g,b) in enumerate(gs))
-    o+=f'<section class="alarm" id="{ids[I['stalo']]}"><div class="container two"><div class="head"><h2>{inl(h)}</h2><p class="call">{inl(intro)}</p></div><div>{ds}</div></div></section>\n'
-    q=t['fb']; fid=pre+q['id']
-    o+=f'''<section class="ch say-it" id="{fid}"><div class="container two"><div class="head"><h2>{inl(q['h'])}</h2><p>{inl(q['p'])}</p><p><b>{inl(q['warn'])}</b></p></div>
-<form name="{q['form']}" method="post" action="{q['act']}" @@NF@@><input type="hidden" name="form-name" value="{q['form']}"><input type="hidden" name="stranka" value="{vw['url']}">
-<p class="hp"><label for="{pre}past">{q['trap']}</label><input id="{pre}past" name="past" tabindex="-1" autocomplete="off"></p>
-<p><label for="{pre}zprava">{inl(q['msg'])}</label><textarea id="{pre}zprava" name="zprava" rows="6" maxlength="3000" required></textarea></p>
-<p><label for="{pre}email">{inl(q['mail'])}</label><input id="{pre}email" name="email" type="email" maxlength="200" autocomplete="email"></p>
-<p class="priv">{inl(q['priv'])}</p><p><button class="btn" type="submit">{q['send']}</button></p><p class="status" role="status" data-msg="{q['prev']}"></p></form></div></section>
-'''
-    h,c=chs[I['zdroje']]; c='\n'.join(l for l in c.splitlines())
-    o+=f'<section class="src" id="{ids[I['zdroje']]}"><div class="container two"><div class="head"><h2>{t["src"]}</h2></div><div>{blocks(c.splitlines(),"~~")}</div></div></section>\n'
-    h,c=chs[I['upozorneni']]
-    o+=f'<section class="src legal" id="{ids[I['upozorneni']]}"><div class="container two"><div class="head"><h2>{inl(h)}</h2></div><div>{blocks(c.splitlines(),"~~")}</div></div></section>\n</main>\n<footer class="container foot"><strong>Martin Pošta</strong><p>{t["by"]} {t["priv"]} <a href="#{pre}{t["fb"]["id"]}">{t["fb"]["foot"]}</a></p></footer>'
-    return o
+                ps=[x for x in b.splitlines() if x.strip()]; w,rest=re.match(r'\*\*(.+?)\.\*\* (.+)',ps[0]).groups(); ps[0]=rest
+                ms+=f'<article class="myth"><h2>{inl(g)}</h2><p class="v{"" if w in("Pravda","True","Nech je zapnutá","Leave it on") else " no"}">{w}</p>{blocks(ps,"~~")}</article>'
+            body=f'<div class="myths">{ms}</div>'
+        else:
+            body='<div class="list">'
+            for i,(g,b) in enumerate(gs,1):
+                m=re.match(r'(.+?) \((.+?)\)$',g); nm,tm=m.groups() if m else (g,'')
+                body+=f'<details id="navod-{i}"{" open" if len(gs)==1 or (al and i==1) else ""}><summary><h2>{inl(nm)}</h2>{"<span class=t>"+inl(tm)+"</span>" if tm else ""}</summary><div class="body">{blocks(b.splitlines(),ok)}</div></details>\n'
+            body+='</div>'
+        pr,nx=order[n-1] if n else None,order[n+1] if n+1<len(order) else None
+        nav=f'<nav class="next" aria-label="{"Další návody" if cs else "More guides"}">'+(f'<a href="{url(v,pr)}" rel="prev"><span>{"Předchozí" if cs else "Previous"}</span><b>{inl(C[pr][0])}</b></a>' if pr else '')+(f'<a href="{url(v,nx)}" rel="next"><span>{"Další" if cs else "Next"}</span><b>{inl(C[nx][0])}</b></a>' if nx else '')+'</nav>'
+        out[k]=(top(v,url(tw,k),v,1)+f'''<main id="obsah"><div class="chapter{' alarm' if al else ''}"><div class="container cols"><div class="intro"><p class="crumb"><a href="{vw['url']}#navody">{inl(u['all'])}</a> <span aria-hidden="true">›</span> {inl(grp[k])}</p><h1>{inl(h)}</h1><div class="text">{blocks(intro.splitlines(),ok)}</div>{'' if al else side}</div><div class="guide">{body}{'' if al else nav}</div></div></div>{f'<div class="container after">{nav}</div>' if al else ''}</main>
+'''+foot(v),f"{h} | {t['h1']}",plain(intro.split('\n')[0])[:200] or t['desc'])
+    # zdroje a upozornění
+    out['zdroje']=(top(v,url(tw,'zdroje'),v,1)+f'''<main id="obsah"><section class="src"><div class="container two"><div class="head"><h1>{t['src']}</h1></div><div>{blocks(C['zdroje'][1].splitlines(),'~~')}</div></div></section>
+<section class="src legal" id="upozorneni"><div class="container two"><div class="head"><h2>{inl(C['upozorneni'][0])}</h2></div><div>{blocks(C['upozorneni'][1].splitlines(),'~~')}</div></div></section></main>
+'''+foot(v),f"{t['src']} | {t['h1']}",plain(C['zdroje'][1].splitlines()[0])[:200])
+    return out
+def feedback(lang):
+    global LANG; LANG=lang; t=T[lang]; q=t['fb']; ol='en' if lang=='cs' else 'cs'
+    return top(lang,FBU[ol],lang,1)+f'''<main id="obsah"><section class="ch say-it"><div class="container two"><div class="head"><h1>{inl(q['h'])}</h1><p>{inl(q['p'])}</p><p><b>{inl(q['warn'])}</b></p></div>
+<form name="{q['form']}" method="post" action="{q['act']}" data-netlify="true" data-netlify-honeypot="past"><input type="hidden" name="form-name" value="{q['form']}"><input type="hidden" name="stranka" value="{FBU[lang]}">
+<p class="hp"><label for="past">{q['trap']}</label><input id="past" name="past" tabindex="-1" autocomplete="off"></p>
+<p><label for="zprava">{inl(q['msg'])}</label><textarea id="zprava" name="zprava" rows="6" maxlength="3000" required></textarea></p>
+<p><label for="email">{inl(q['mail'])}</label><input id="email" name="email" type="email" maxlength="200" autocomplete="email"></p>
+<p class="priv">{inl(q['priv'])}</p><p><button class="btn" type="submit">{q['send']}</button></p></form></div></section></main>
+'''+foot(lang)
 JS='''{const N=5,q=[...document.querySelectorAll('.five')];
 const clean=v=>Array.from({length:N},(_,i)=>Array.isArray(v)&&v[i]===true);
 const load=k=>{try{return clean(JSON.parse(localStorage.getItem(k)))}catch{return clean()}};
 const S={};const read=()=>q.forEach(f=>S[f.dataset.k]=load(f.dataset.k));
 const draw=()=>q.forEach(f=>{const s=S[f.dataset.k];f.querySelectorAll('input').forEach((c,i)=>c.checked=s[i]);const o=f.querySelector('output');o.textContent=o.dataset.f.replace('{}',s.filter(Boolean).length)});
 q.forEach(f=>f.querySelectorAll('input').forEach((c,i)=>c.addEventListener('change',()=>{const k=f.dataset.k;S[k][i]=c.checked;try{localStorage.setItem(k,JSON.stringify(S[k]))}catch{}draw()})));
-addEventListener('pageshow',()=>{read();draw()});addEventListener('storage',()=>{read();draw()});read();draw();@@X@@}'''
-SWJS='''const TT=@@T@@,L=[...document.querySelectorAll('[data-view]')],show=(v,top,sel)=>{L.forEach(e=>e.hidden=e.dataset.view!==v);document.documentElement.lang=TT[v][0];document.title=TT[v][1];if(top){scrollTo(0,0);document.querySelector('[data-view='+v+'] '+sel).focus({preventScroll:true})}};document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.to,1,b.closest('.top')?'.top nav [data-to]':'[aria-current]')));document.querySelectorAll('form[data-preview]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const s=f.querySelector('.status');s.textContent=s.dataset.msg}));const jump=()=>{const H=location.hash&&document.getElementById(location.hash.slice(1)),W=H&&H.closest('[data-view]');if(W&&W.hidden){show(W.dataset.view);H.scrollIntoView()}};document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)setTimeout(jump)});addEventListener('hashchange',jump);jump()'''
+addEventListener('pageshow',()=>{read();draw()});addEventListener('storage',()=>{read();draw()});read();draw();
+const M=@@M@@,go=()=>{const h=decodeURIComponent(location.hash.slice(1)),m=M[location.pathname];if(h&&m&&m[h])return location.replace(m[h]);const d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};addEventListener('hashchange',go);go()}'''
 R={'latin':'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD','latin-ext':'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'}
 def faces(inline,base=''):
     o=''
@@ -184,25 +216,23 @@ css=STAMP+tok+base+'\n'+open('page.css').read()
 ICON="<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23C8241B' d='M0 0h8v8H0z'/%3E%3C/svg%3E\">"
 def head(v,extra,st,title='',desc=''): 
     t={**T[v],**({'title':title,'desc':desc} if title else {})}; lang=V[v]['lang']; return f'<!DOCTYPE html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{t["title"]}</title>\n<meta name="description" content="{t["desc"]}">\n{extra}{ICON}\n{st}</head>\n<body>\n'
-os.makedirs('preview',exist_ok=True); os.makedirs('dist/en',exist_ok=True); os.makedirs('dist/fonts',exist_ok=True)
-def fill(v,prev):
-    vw=V[v]; tw=vw['twin']; ol=V[tw]['lang']; h=page(v,vw['pre'] if prev else '',prev)
-    sw=f'<button type="button" data-to="{tw}" lang="{ol}">{T[v]["other"]}</button>' if prev else f'<a href="{V[tw]["url"]}" hreflang="{ol}" lang="{ol}">{T[v]["other"]}</a>'
-    h=h.replace('@@NF@@','data-preview' if prev else 'data-netlify="true" data-netlify-honeypot="past"')
-    return h.replace('@@SW@@',sw).replace('@@WHO@@',tabs(v,vw['lang'],prev))
-p=head('cs','<meta name="claude:search" content="Bilingual Czech and English step-by-step security guide with one part for individuals and one for small businesses: Google Account, online banking, iPhone, privacy, browsers, myths and what to do after a scam. A white page with a blue five-step checklist, folding guides and a red emergency section.">\n','<style>\n'+css+faces(True)+'</style>\n')
-p+=''.join(f'<div data-view="{v}" lang="{V[v]["lang"]}"{"" if v=="cs" else " hidden"}>{fill(v,1)}</div>\n' for v in V)+''.join(f'<div data-view="{l}n{k}" lang="{l}" hidden>{newspage(l,k,1)}</div>\n' for l in NU for k in range(1,len(NP)+1))+f'<script>{JS.replace("@@X@@",SWJS.replace("@@T@@",json.dumps({**{v:[V[v]["lang"],T[v]["title"]] for v in V},**{f"{l}n{k}":[l,ntitle(l,k)] for l in NU for k in range(1,len(NP)+1)}},ensure_ascii=False)))}</script>\n</body>\n</html>'
-open('preview/index.html','w').write(p)
-open('dist/app.js','w').write(JS.replace('@@X@@',''))
-open('dist/style.css','w').write(css+faces(False,'/'))
 import shutil
-shutil.rmtree('dist/fonts'); os.makedirs('dist/fonts')
+shutil.rmtree('dist',ignore_errors=True); os.makedirs('dist/fonts')
 for f in os.listdir('fonts'): shutil.copy('fonts/'+f,'dist/fonts/')
+CSSL='<link rel="stylesheet" href="/style.css">\n'; END='\n<script src="/app.js"></script>\n</body>\n</html>'; MAPA=[]
+def put(v,u,twin,body,title,desc):
+    ol='en' if V[v]['lang']=='cs' else 'cs'; title,desc=html.escape(title),html.escape(desc); os.makedirs('dist'+u,exist_ok=True); MAPA.append(u)
+    ex=f'<link rel="alternate" hreflang="{V[v]["lang"]}" href="{SITE+u}">\n<link rel="alternate" hreflang="{ol}" href="{SITE+twin}">\n<link rel="canonical" href="{SITE+u}">\n<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n<meta property="og:type" content="website">\n'
+    open('dist'+u+'index.html','w').write(head(v,ex,CSSL,title,desc)+body+END)
+STARE={}
 for v,vw in V.items():
-    d='dist'+vw['url']; os.makedirs(d,exist_ok=True)
-    u={vw['lang']:SITE+vw['url'],V[vw['twin']]['lang']:SITE+V[vw['twin']]['url']}
-    ex=''.join(f'<link rel="alternate" hreflang="{a}" href="{u[a]}">\n' for a in u)+f'<link rel="canonical" href="{SITE+vw["url"]}">\n<meta property="og:title" content="{T[v]["title"]}">\n<meta property="og:description" content="{T[v]["desc"]}">\n<meta property="og:type" content="website">\n'
-    open(d+'index.html','w').write(head(v,ex,'<link rel="stylesheet" href="/style.css">\n')+fill(v,0)+'\n<script src="/app.js"></script>\n</body>\n</html>')
+    for k,(body,ti,de) in site(v).items():
+        put(v,url(v,k) if k else vw['url'],url(vw['twin'],k) if k else V[vw['twin']]['url'],body,ti,de)
+    # staré odkazy na části jedné dlouhé stránky
+    STARE[vw['url']]={i:url(v,k)+('#upozorneni' if k=='upozorneni' else '') for k,i in zip(vw['key'],vw['ids'])}|{T[v]['fb']['id']:FBU[vw['lang']]}
+for l,o in(('cs','en'),('en','cs')): put(l,FBU[l],FBU[o],feedback(l),T[l]['fb']['h'],T[l]['fb']['p'])
+open('dist/app.js','w').write(JS.replace('@@M@@',json.dumps(STARE,separators=(',',':'))))
+open('dist/style.css','w').write(css+faces(False,'/'))
 open('dist/_headers','w').write('''/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -222,8 +252,7 @@ for v,h1,p1,bk in(('cs','Díky, zpráva odešla','Přečtu si ji. Když jsi nech
 
 # novinky: pět na stránku
 for l in NU:
-    shutil.rmtree('dist'+NU[l],ignore_errors=True); q=T[l]['nw']
-    for k in range(1,len(NP)+1):
-        d='dist'+nurl(l,k); os.makedirs(d); e='en' if l=='cs' else 'cs'
-        ex=''.join(f'<link rel="alternate" hreflang="{a}" href="{SITE+nurl(a,k)}">\n' for a in(l,e))+f'<link rel="canonical" href="{SITE+nurl(l,k)}">\n<meta property="og:title" content="{ntitle(l,k)}">\n<meta property="og:description" content="{q["p"]}">\n<meta property="og:type" content="website">\n'
-        open(d+'index.html','w').write(head(l,ex,'<link rel="stylesheet" href="/style.css">\n',ntitle(l,k),q['p'])+newspage(l,k,0)+'\n</body>\n</html>')
+    for k in range(1,len(NP)+1): put(l,nurl(l,k),nurl('en' if l=='cs' else 'cs',k),newspage(l,k),ntitle(l,k),T[l]['nw']['p'])
+
+open('dist/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+open('dist/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE+u}</loc></url>\n' for u in MAPA)+'</urlset>\n')

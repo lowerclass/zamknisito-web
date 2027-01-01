@@ -432,7 +432,7 @@ If you do not want to fiddle with anything, stay with Safari and turn on one new
 
 ## Backups and 72 hours
 
-The previous chapters protect you from an attack. This one is for the moment something stops working: your phone, bank, internet or electricity.
+The other guides protect you from an attack. These are for the moment something stops working: your phone, bank, internet or electricity.
 
 The official Czech guide to the first three days is at [72h.gov.cz](https://www.72h.gov.cz/en).
 

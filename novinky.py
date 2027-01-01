@@ -5,7 +5,7 @@ import json,re,sys,subprocess,datetime as D
 from urllib.parse import urlsplit
 URADY={'support.apple.com','nukib.gov.cz','portal.nukib.gov.cz','osveta.nukib.gov.cz','policie.gov.cz','www.policie.cz','www.cnb.cz','www.cisa.gov','security.googleblog.com','blog.google','support.google.com','blog.whatsapp.com'}
 MEDIA={'www.iverify.com','thehackernews.com','www.bleepingcomputer.com','www.cbsnews.com','www.reuters.com','www.bbc.com','www.seznamzpravy.cz','www.irozhlas.cz','ct24.ceskatelevize.cz'}
-NAVODY={'google','hesla','banka','iphone','soukromi','prohlizece','telefonaty','zpravy','whatsapp','stalo'}
+NAVODY={'google','hesla','banka','iphone','antivirus','soukromi','prohlizece','vypadky','telefonaty','zpravy','whatsapp','stalo'}
 MAX=dict(nadpis=70,co=240,udelej=260)
 def zkontroluj(J,dnes=None):
     dnes=dnes or D.date.today(); ch=[]

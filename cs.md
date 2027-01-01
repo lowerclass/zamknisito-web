@@ -434,7 +434,7 @@ Když nechceš nic řešit, zůstaň u Safari a zapni v něm jednu novou volbu. 
 
 ## Zálohy a 72 hodin
 
-Předchozí kapitoly tě chrání před útokem. Tahle je pro chvíli, kdy něco přestane fungovat: telefon, banka, internet nebo elektřina.
+Ostatní návody tě chrání před útokem. Tyhle jsou pro chvíli, kdy něco přestane fungovat: telefon, banka, internet nebo elektřina.
 
 Oficiální příručku, jak vydržet první tři dny, najdeš na [72h.gov.cz](https://www.72h.gov.cz/cs).
 
