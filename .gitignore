@@ -1,0 +1,15 @@
+*.png
+preview/.hallmark/
+__pycache__/
+.netlify
+*.zip
+
+__pycache__/
+node_modules/
+package-lock.json
+package.json
+dist/
+preview/
+*.png
+*.zip
+zakazana-slova.txt

@@ -1,0 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "python3 build.py https://zamknisito.com"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
