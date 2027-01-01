@@ -125,12 +125,6 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .news h1 { font-size: var(--text-section); line-height: 1.05; }
 .news article h2 { font-size: var(--text-title); line-height: 1.2; }
 .news article { scroll-margin-block-start: 120px; }
-.latest li { display: grid; gap: var(--space-xs); padding-block: var(--space-md); border-block-start: 1px solid var(--color-rule); }
-.latest ul { list-style: none; padding: 0; margin: 0; }
-.latest time { color: var(--color-muted); }
-.latest li a { font-weight: 700; }
-.latest .all { margin-block-start: var(--space-md); }
-.latest .all button { padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; min-height: 44px; }
 .pages { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); padding-block-start: var(--space-lg); border-block-start: 2px solid var(--color-ink); }
 .pages a, .pages button, .pages span { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 var(--space-sm); border: 0; background: none; color: var(--color-ink); cursor: pointer; }
 .pages .now { background: var(--color-ink); color: var(--color-paper); font-weight: 700; cursor: default; }
@@ -182,7 +176,7 @@ button.mark { padding: 0; border: 0; background: none; cursor: pointer; }
 }
 @media (max-width: 23rem) { .mark::before { display: none; } }
 @media print {
-  .top, .who, .acts, .five input, .say-it, .latest, .pages { display: none; }
+  .top, .who, .acts, .five input, .say-it, .pages { display: none; }
   .five label { grid-template-columns: minmax(0, 1fr) auto; }
   .field, .alarm, .alarm details, details { background: none; color: var(--color-ink); }
   .head { position: static; }

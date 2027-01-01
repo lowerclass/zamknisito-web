@@ -237,18 +237,6 @@ The worst case is a thief who watched you type your passcode and then took the p
 
 **Do not rely on this alone:** an automatic update can arrive [one to four weeks after release](https://macrumors.com/2022/03/30/apple-explains-why-ios-auto-updates-later). Look there once a week and install the new version yourself.
 
-### Antivirus: do you need it?
-
-**Not on an iPhone.** Each app can reach only its own data. An antivirus from the App Store therefore [cannot properly scan the phone](https://ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/antivirus-and-other-security-software). Updates and installing apps only from the App Store do more for you.
-
-**On a computer yes, but you probably already have it.** Both Windows and Mac come with their own antivirus for free.
-
-1. Windows: open Windows Security → Virus & threat protection and check that protection is on.
-2. Mac: the [XProtect](https://support.apple.com/en-in/guide/security/sec469d47bd8/web) antivirus runs by itself. Just keep automatic updates turned on.
-3. Do not install two antivirus programs at once. [They can get in each other's way](https://www.ncsc.gov.uk/guidance/what-is-an-antivirus-product).
-
-**Do not rely on this alone:** an antivirus will not help if you give a scammer your password or code yourself.
-
 ### What the attack in late December 2026 showed
 
 **What happened:** on 27 December someone published a way to exploit a flaw in Safari. Within 14 hours, [attackers were trying it on real websites](https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit). The security firm iVerify thinks artificial intelligence probably helped them. Opening an infected page is enough. You do not download or confirm anything.
@@ -299,6 +287,28 @@ The worst case is a thief who watched you type your passcode and then took the p
 Apple describes it as [extreme protection](https://support.apple.com/en-us/105120) for the very few people who might face a highly sophisticated attack. It blocks most attachments in Messages and some websites stop working. Most people do not need it.
 
 You will find it in Settings → Privacy & Security → Lockdown Mode.
+
+## Antivirus
+
+You do not need one on an iPhone. On a computer you do, but you probably already have it, for free.
+
+### On a computer
+
+**Why:** both Windows and Mac come with their own antivirus. You only need to check that it is running.
+
+1. Windows: open Windows Security → Virus & threat protection and check that protection is on.
+2. Mac: the [XProtect](https://support.apple.com/en-in/guide/security/sec469d47bd8/web) antivirus runs by itself. Just keep automatic updates turned on.
+3. Do not install two antivirus programs at once. [They can get in each other's way](https://www.ncsc.gov.uk/guidance/what-is-an-antivirus-product).
+
+**Do not rely on this alone:** an antivirus will not help if you give a scammer your password or code yourself.
+
+### On an iPhone
+
+**Why you do not need it:** each app can reach only its own data. An antivirus from the App Store therefore [cannot properly scan the phone](https://ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/antivirus-and-other-security-software).
+
+**What helps more:** regular updates and installing apps only from the App Store.
+
+**If a window says “we found viruses”:** it is almost always a scam. The steps are under Fake messages and QR codes.
 
 ## iPhone: privacy
 
@@ -420,9 +430,11 @@ If you do not want to fiddle with anything, stay with Safari and turn on one new
 - **A private window** does not hide you from the website, your employer or your operator. It only leaves no history on the phone.
 - **No browser** is sure to spot a scam page. Always open your bank from its app, never from a link.
 
-## Backups and outages
+## Backups and 72 hours
 
 The previous chapters protect you from an attack. This one is for the moment something stops working: your phone, bank, internet or electricity.
+
+The official Czech guide to the first three days is at [72h.gov.cz](https://www.72h.gov.cz/en).
 
 ### A check once a year
 

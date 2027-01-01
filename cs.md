@@ -239,18 +239,6 @@ Nejhorší scénář je zloděj, který odkoukal tvůj kód a pak ti vzal telefo
 
 **Nespoléhej jen na to:** automatická aktualizace může přijít až [jeden až čtyři týdny po vydání](https://macrumors.com/2022/03/30/apple-explains-why-ios-auto-updates-later). Jednou týdně se tam proto podívej a novou verzi nainstaluj sám.
 
-### Antivirus: potřebuješ ho?
-
-**Na iPhonu ne.** Každá aplikace se dostane jen ke svým vlastním datům. Antivirus z App Storu proto [telefon pořádně prohledat nemůže](https://ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/antivirus-and-other-security-software). Víc udělají aktualizace a aplikace stažené jen z App Storu.
-
-**V počítači ano, ale nejspíš ho už máš.** Windows i Mac mají vlastní antivirus zdarma.
-
-1. Windows: otevři Zabezpečení Windows → Ochrana před viry a hrozbami a podívej se, že je ochrana zapnutá.
-2. Mac: antivirus [XProtect](https://support.apple.com/en-in/guide/security/sec469d47bd8/web) běží sám. Nech jen zapnuté automatické aktualizace.
-3. Neinstaluj dva antiviry najednou. [Můžou si navzájem překážet](https://www.ncsc.gov.uk/guidance/what-is-an-antivirus-product).
-
-**Nespoléhej jen na to:** antivirus tě neochrání, když heslo nebo kód řekneš podvodníkovi sám.
-
 ### Co ukázal útok z konce prosince 2026
 
 **Co se stalo:** 27. prosince někdo zveřejnil návod, jak zneužít chybu v Safari. Za 14 hodin už ho [útočníci zkoušeli na skutečných webech](https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit). Podle bezpečnostní firmy iVerify jim nejspíš pomohla umělá inteligence. Stačí otevřít napadenou stránku, nic nestahuješ ani nepotvrzuješ.
@@ -301,6 +289,28 @@ Nejhorší scénář je zloděj, který odkoukal tvůj kód a pak ti vzal telefo
 Apple ho označuje jako [extrémní ochranu](https://support.apple.com/cs-cz/105120) pro pár lidí, na které může mířit špičkový útok. Blokuje většinu příloh ve Zprávách a některé weby přestanou fungovat. Běžný člověk ho nepotřebuje.
 
 Najdeš ho v Nastavení → Soukromí a zabezpečení → Režim blokování.
+
+## Antivirus
+
+Na iPhonu ho nepotřebuješ. V počítači ano, ale nejspíš ho už máš a je zdarma.
+
+### V počítači
+
+**Proč:** Windows i Mac mají vlastní antivirus. Stačí zkontrolovat, že běží.
+
+1. Windows: otevři Zabezpečení Windows → Ochrana před viry a hrozbami a podívej se, že je ochrana zapnutá.
+2. Mac: antivirus [XProtect](https://support.apple.com/en-in/guide/security/sec469d47bd8/web) běží sám. Nech jen zapnuté automatické aktualizace.
+3. Neinstaluj dva antiviry najednou. [Můžou si navzájem překážet](https://www.ncsc.gov.uk/guidance/what-is-an-antivirus-product).
+
+**Nespoléhej jen na to:** antivirus tě neochrání, když heslo nebo kód řekneš podvodníkovi sám.
+
+### Na iPhonu
+
+**Proč ho nepotřebuješ:** každá aplikace se dostane jen ke svým vlastním datům. Antivirus z App Storu proto [telefon pořádně prohledat nemůže](https://ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/antivirus-and-other-security-software).
+
+**Co udělá víc:** pravidelné aktualizace a aplikace stažené jen z App Storu.
+
+**Když na tebe vyskočí „našli jsme viry“:** je to skoro vždycky podvod. Postup je v části Falešné zprávy a QR kódy.
 
 ## iPhone: soukromí
 
@@ -422,9 +432,11 @@ Když nechceš nic řešit, zůstaň u Safari a zapni v něm jednu novou volbu. 
 - **Anonymní okno** tě neskryje před webem, zaměstnavatelem ani operátorem. Jen po sobě nenechá historii v telefonu.
 - **Podvodnou stránku** nemusí poznat žádný prohlížeč. Banku si proto vždycky otevírej z aplikace, ne z odkazu.
 
-## Zálohy a výpadky
+## Zálohy a 72 hodin
 
 Předchozí kapitoly tě chrání před útokem. Tahle je pro chvíli, kdy něco přestane fungovat: telefon, banka, internet nebo elektřina.
+
+Oficiální příručku, jak vydržet první tři dny, najdeš na [72h.gov.cz](https://www.72h.gov.cz/cs).
 
 ### Kontrola jednou za rok
 

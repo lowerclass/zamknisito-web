@@ -18,7 +18,7 @@ import times
 C=times.calc(cs); ok('časy návodů odpovídají výpočtu',all(a==b for a,b,_ in C.values() if a),[(k,v) for k,v in C.items() if v[0] and v[0]!=v[1]])
 five=[int(v) for v in re.findall(r'^\d+\. \*\*.+?\((\d+) ',re.split(r'^## ',cs,flags=re.M)[1],re.M)]; g=lambda n:C[n][0]
 ok('horní kroky mají stejný čas jako návody',five[1:4]==[g('Zapni Ochranu odcizených zařízení'),g('Zapni dvoufázové ověření'),g('Nastav limity podle svých skutečných potřeb')+g('Zapni upozornění na každou platbu')],five)
-ORD={'/':'novinky cast-1 google hesla banka iphone soukromi prohlizece vypadky myty cast-2 telefonaty zpravy whatsapp stalo napis zdroje upozorneni'.split(),'/en/':'news part-1 google passwords bank iphone privacy browsers outages myths part-2 calls messages whatsapp help feedback sources disclaimer'.split(),
+ORD={'/':'cast-1 google hesla banka iphone antivirus soukromi prohlizece vypadky myty cast-2 telefonaty zpravy whatsapp stalo napis zdroje upozorneni'.split(),'/en/':'part-1 google passwords bank iphone antivirus privacy browsers outages myths part-2 calls messages whatsapp help feedback sources disclaimer'.split(),
 '/firmy/':'cast-1 prihlaseni pristupy aplikace zarizeni ai cast-2 platby lide stalo napis zdroje upozorneni'.split(),'/en/business/':'part-1 sign-in access apps devices ai part-2 payments people attacked feedback sources disclaimer'.split()}
 fc,fe=open('cs-firma.md').read(),open('en-firma.md').read()
 ok('firemní část: stejná osnova a počet kroků v obou jazycích',sh(fc)==sh(fe) and steps(fc)==steps(fe),[x for x in zip(steps(fc),steps(fe)) if x[0]!=x[1]])
@@ -125,8 +125,8 @@ try:
             ok(f'{kde} {l}: nejvýš 5 na stránce, všechny právě jednou a od nejnovější',max(poc)<=5 and [norm(x) for x in vid]==[norm(x[l]['nadpis']) for x in J],(poc,len(vid)))
             ok(f'{kde} {l}: odkazy, strany a nadpis v pořádku',not zle and not e,(zle[:5],e))
             ok(f'{kde} {l}: za poslední stranou už nic není',g.goto(U+z+f'{n+1}/').status==404)
-            g.goto(U+home); ok(f'{kde} {l}: úvod ukazuje nejvýš tři nejnovější',[norm(x) for x in g.locator('.latest li a').all_inner_texts()]==[norm(x[l]['nadpis']) for x in J[:3]])
-            g.click('.latest li a >> nth=0'); ok(f'{kde} {l}: titulek z úvodu otevře svou novinku',g.evaluate('!!document.querySelector(":target")') and z in g.url)
+            g.goto(U+home); tx=norm(g.locator('main').text_content()); ok(f'{kde} {l}: na úvodu novinky nejsou',not any(norm(x[l]['nadpis']) in tx for x in J) and g.locator('#novinky,#news').count()==0)
+            ok(f'{kde} {l}: novinky jsou v menu na úvodu i u firem',all((g.goto(U+p),g.locator('.who a').last.get_attribute('href')==z)[1] for p in((home,'/firmy/') if l=='cs' else (home,'/en/business/'))))
             g.goto(U+home); g.locator('.who a').last.click(); ok(f'{kde} {l}: záložka Novinky a její označení',g.url==U+z and g.inner_text('.who [aria-current]')==('Novinky' if l=='cs' else 'News'))
             if n>1:
                 g.locator('.pages .step').last.click(); ok(f'{kde} {l}: Starší vede na stranu 2',g.url==U+z+'2/'); g.locator('.pages .step').first.click(); ok(f'{kde} {l}: Novější zpátky na první',g.url==U+z)
