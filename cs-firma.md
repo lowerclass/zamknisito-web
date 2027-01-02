@@ -7,7 +7,7 @@
 1. **Zaveď zpětné volání u peněz (dnes).** Změnu čísla účtu a mimořádnou platbu ověř hovorem na číslo, které už máš.
 2. **Řekni lidem, komu volat (dnes).** Jedno jméno a jeden telefon pro chvíli, kdy se něco pokazí.
 3. **Zruš přístupy těm, kdo odešli (tento týden).** E-mail, sdílené soubory, sociální sítě i pokladna.
-4. **Zapni všem druhý krok k e-mailu (tento měsíc).** Začni u sebe, u financí a u správců.
+4. **Zapni všem druhý krok autentifikace k e-mailu (tento měsíc).** Začni u sebe, u financí a u správců.
 5. **Odpoj aplikace, které nikdo nezná (tento měsíc).** Každá připojená aplikace má klíč k vaší poště a souborům.
 
 Platí vždycky: **Když jde o peníze nebo přístup a někdo spěchá, zavěs a zavolej zpátky na číslo, které už máš.**
@@ -20,17 +20,17 @@ Většinu z toho uděláš jednou. Potom stačí krátká kontrola každé čtvr
 
 Firemní e-mail otevírá všechno ostatní. Stačí, aby podvodník získal jeden.
 
-### Zapni druhý krok všem
+### Zapni všem druhý krok autentifikace
 
 **Proč:** kdo ukradne jen heslo, dovnitř se nedostane.
 
 1. Začni u lidí, kteří mohou nejvíc: vedení, finance, správci a asistenti.
 2. Těm nastav přístupový klíč, tedy přihlášení otiskem nebo obličejem. Na falešné stránce nefunguje.
 3. Ostatním stačí pro začátek ověřovací aplikace. Kód v SMS nech jen tam, kde služba nic lepšího neumí.
-4. Vyhlas datum, od kterého se bez druhého kroku nikdo nepřihlásí. Platí i pro tebe.
+4. Vyhlas datum, od kterého se bez druhého kroku autentifikace nikdo nepřihlásí. Platí i pro tebe.
 5. Pokračuj dalšími systémy: účetnictví, zákaznická databáze, sociální sítě, doména a web.
 
-**Jak poznáš, že to funguje:** správce ti ukáže seznam lidí a u každého je druhý krok zapnutý.
+**Jak poznáš, že to funguje:** správce ti ukáže seznam lidí a u každého je druhý krok autentifikace zapnutý.
 
 ### Vynuť ho v Google Workspace
 
@@ -82,7 +82,7 @@ Správce může v systému všechno, takže je to nejcennější účet pro úto
 
 ## Připojené aplikace
 
-Když někdo klikne na „Povolit přístup ke Googlu“, dává cizí firmě klíč. Ten funguje i bez hesla a bez druhého kroku, dokud ho někdo nezruší.
+Když někdo klikne na „Povolit přístup ke Googlu“, dává cizí firmě klíč. Ten funguje i bez hesla a bez druhého kroku autentifikace, dokud ho někdo nezruší.
 
 ### Proč stačí jedna aplikace
 
@@ -239,7 +239,7 @@ Takhle si je můžeš zkopírovat. Poslední pravidlo funguje jen tehdy, když s
 ### Školení na půl hodiny
 
 1. Pět minut: jeden skutečný příběh a pravidla.
-2. Deset minut: každý si na místě zapne druhý krok. Připrav se na starší telefony.
+2. Deset minut: každý si na místě zapne druhý krok autentifikace. Připrav se na starší telefony.
 3. Deset minut: přečti tři podvodné situace a nech lidi říct, co by udělali. Falešný šéf, falešná podpora, falešný policista.
 4. Pět minut: všichni si uloží číslo, na které se volá.
 

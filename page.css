@@ -129,6 +129,10 @@ details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .next a:hover b { text-decoration: underline; } .next a > span { color: var(--color-muted); }
 .next [rel=next] { grid-column: 2; text-align: end; }
 
+/* for advanced readers */
+.gk { display: inline-block; padding: 0 var(--space-xs); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); font-weight: 700; line-height: 1.6; letter-spacing: 0; vertical-align: middle; white-space: nowrap; }
+.geek { padding: var(--space-md); border: 2px solid var(--color-ink); }
+
 /* two columns: news, form, sources */
 .ch { padding-block: var(--space-2xl); }
 .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl) var(--space-2xl); align-items: start; }

@@ -10,7 +10,7 @@ These guides are for iPhones running iOS 27.
 
 1. **Update your iPhone (1 minute).** Settings → General → Software Update. If something is waiting there, install it now, tonight at the latest. The latest version is [27.3.1 from 21 December 2026](https://support.apple.com/en-us/100100).
 2. **Turn on Stolen Device Protection (3 minutes).** A thief who knows your passcode can then no longer change your Apple Account password with the passcode alone.
-3. **Add a second step to Google (5 minutes).** An email password is not enough by itself. Whoever has your email can use it to reset your other passwords.
+3. **Add a second authentication step to Google (5 minutes).** An email password is not enough by itself. Whoever has your email can use it to reset your other passwords.
 4. **Lower your bank limits and turn on alerts (6 minutes).** If something goes wrong, you lose less and you hear about it straight away.
 5. **Save your bank's phone number (2 minutes).** Copy it from the back of your card. When someone calls “from the bank”, you hang up and call this number.
 
@@ -28,12 +28,12 @@ Always type myaccount.google.com into the browser yourself. Never follow a link 
 
 ### Turn on 2-Step Verification (5 minutes)
 
-**Why:** an attacker who knows your password still cannot get in without the second step.
+**Why:** an attacker who knows your password still cannot get in without the second authentication step. Authentication means proving it is really you.
 
 1. Open myaccount.google.com and sign in.
 2. Tap **Security & sign-in**.
 3. Find **How you sign in to Google** and turn on 2-Step Verification.
-4. Choose a prompt on your phone or an authenticator app as the second step. Keep text-message codes as a backup, because they are [more exposed to attacks on your phone number](https://support.google.com/accounts/answer/185839).
+4. Choose a prompt on your phone or an authenticator app as the second authentication step. Keep text-message codes as a backup, because they are [more exposed to attacks on your phone number](https://support.google.com/accounts/answer/185839).
 5. Get your backup codes, print them and keep them with your documents. Do not leave them in your email or notes.
 
 **How you know it works:** sign in from a private window. After the password, Google asks for a second confirmation.
@@ -254,7 +254,7 @@ The worst case is a thief who watched you type your passcode and then took the p
 1. Update your iPhone first.
 2. Sign out of your email, social networks and other important accounts on all devices. Then sign in again.
 
-**Why a new password is not enough:** the attack goes after a browser that is already signed in. A new password or a second step does not stop a stolen sign-in. Signing out does.
+**Why a new password is not enough:** the attack goes after a browser that is already signed in. A new password or a second authentication step does not stop a stolen sign-in. Signing out does.
 
 **No need to panic:** the attack is still unreliable, and as of 31 December iVerify had not seen it steal anyone's data.
 
@@ -430,6 +430,78 @@ If you do not want to fiddle with anything, stay with Safari and turn on one new
 - **A private window** does not hide you from the website, your employer or your operator. It only leaves no history on the phone.
 - **No browser** is sure to spot a scam page. Always open your bank from its app, never from a link.
 
+## Home router
+
+The router is the box all your internet at home goes through. In April 2026 authorities warned that a Russian group had taken over TP-Link routers around the world. Those most at risk [still had the factory password](https://nukib.gov.cz/cs/infoservis/aktuality/2394-routery-tp-link-kompromitovany-ruskym-statnim-akterem-apt28/).
+
+**Geek level:** here you change network settings, and a mistake can cut you off from the internet. If you are not sure, do the first two guides and ask someone experienced for help with the rest.
+
+### Get into the settings
+
+1. Connect your iPhone to your home wi-fi. Open Settings → Wi-Fi and tap the “i” next to your network.
+2. Find Router and write down the number next to it. It often starts with 192.168.
+3. Enter it in your browser as an address. Some routers use the maker's app instead.
+4. Sign in. The name and password are usually on a label on the router. If they are not, call your internet provider.
+
+**Before you change anything:** look for “Backup” and download a copy of the settings. It may contain passwords, so do not send it to anyone.
+
+**How you know it works:** you can see your router's settings and you know how to get back to them.
+
+### Change the admin password and update
+
+**Why:** a router has two passwords. One connects you to the wi-fi, the other changes the settings. Whoever has the second one [can change the first one too](https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network).
+
+1. Find the administrator password. Set a new one that is long and different from your wi-fi password.
+2. Save it in your password manager.
+3. Find Firmware Update. Install the update and turn on automatic updates if the router has them.
+4. Ask your provider: “Does my router still get security updates? If not, will you replace it?”
+
+**How you know it works:** the old administrator password no longer lets you in.
+
+### Fix “Weak Security”
+
+**Why:** this message on an iPhone does not mean your password is short. The router uses outdated encryption, and a longer password will not fix it.
+
+1. In the wi-fi settings find Security.
+2. Choose **WPA3 Personal**. It is [the most secure](https://support.apple.com/en-us/102766).
+3. If an older device then cannot connect, choose WPA2/WPA3 Transitional.
+4. If the router does not have that either, choose WPA2 Personal (AES). Avoid anything called WEP or TKIP.
+
+**How you know it works:** the iPhone no longer reports weak security for your network.
+
+### See who is on your wi-fi
+
+1. Open the list of connected devices.
+2. Is there one you do not recognise? Rule out your own first. Turn off wi-fi on your phone, wait two minutes and check the list from another device. If the entry is gone, it was your phone.
+3. If the device really is a stranger's, change the wi-fi password. Then reconnect everything you own.
+4. If the router can do it, turn on alerts for new devices.
+
+**How you know it works:** you know whose every device on the list is.
+
+### Give guests and smart devices their own network
+
+**Why:** neither a visitor nor a smart bulb needs to see your computer. [A separate network](https://cyber.gc.ca/en/guidance/routers-cyber-security-best-practices-itsap80019) lets them reach only the internet.
+
+1. Turn on the guest network and give it its own password.
+2. Keep guest access to your local network turned off.
+3. Move cameras, plugs and the TV one at a time and check each one still works. Sending video from your phone to a TV on a separate network may not work.
+4. If you turn the guest network off with a timer, do not keep cameras on it. They would disconnect too.
+
+**How you know it works:** a phone on the guest network cannot find your printer.
+
+### Turn off what you do not use
+
+Change only one thing at a time, then check that the internet still works.
+
+1. **Remote management**, sometimes called Web Access from WAN. Turn it off so nobody can change the settings from the internet. You can still get in from home.
+2. **WPS**, connecting with a button or a short number. That number [can be guessed by trying](https://cyber.gc.ca/en/guidance/routers-cyber-security-best-practices-itsap80019).
+3. **UPnP**. Devices use it to open a way from the internet into your home by themselves, and [malware can abuse that too](https://cyber.gc.ca/en/guidance/universal-plug-play-itsap00008). After turning it off, try your online games.
+4. **Port forwarding**. Delete only rules whose purpose you know, for example for a camera you no longer have.
+
+**A restart is not a reset:** a restart means turning the router off and on. The Reset button restores factory settings and erases everything.
+
+**How you know it works:** the internet, TV and games run as before and remote management is off.
+
 ## Backups and 72 hours
 
 The other guides protect you from an attack. These are for the moment something stops working: your phone, bank, internet or electricity.
@@ -441,7 +513,7 @@ The official Czech guide to the first three days is at [72h.gov.cz](https://www.
 **Why:** over time your settings drift away from how you live. Put one day in your calendar, for example in early January.
 
 1. **Passwords:** replace leaked, reused and short ones. The steps are under Passwords and password managers.
-2. **Second step:** check that your email, Apple Account, bank, WhatsApp and social networks all have it.
+2. **Second authentication step:** check that your email, Apple Account, bank, WhatsApp and social networks all have it.
 3. **Bank:** go through limits and notifications. Get a virtual card for online shopping.
 4. **Backups:** make a new one and try opening something from it.
 5. **Home:** count your cash and check your supplies.
@@ -697,6 +769,7 @@ The content is current as of 1 January 2027. The minutes are estimates for someo
 - Links and WhatsApp (in Czech): [Czech police warning, published by the village of Hradčany](https://www.obechradcany.cz/aktuality/varovani-policie-cr), [WhatsApp account takeover](https://chybelomalo.cz/podvody/prevzeti-whatsapp-uctu/). The official WhatsApp help was not reachable during the check, so the steps come from guides by other authors.
 - The December 2026 attack on iPhones: [analysis by iVerify](https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit), [CBS News](https://www.cbsnews.com/news/iphone-vulnerable-hackers-update-ios-27/), [The Independent](https://www.independent.co.uk/tech/iphone-update-security-hacker-ai-cyber-attacks-b3110930.html), [Apple's list of updates](https://support.apple.com/en-us/100100)
 - Antivirus: [UK National Cyber Security Centre](https://www.ncsc.gov.uk/guidance/what-is-an-antivirus-product), [Microsoft on Windows Security](https://support.microsoft.com/en-US/Windows/Security/windows-security/stay-protected-with-the-windows-security-app), [Apple on fraudulent pop-ups](https://support.apple.com/en-us/102568)
+- Router: [Czech cyber security agency warning, 8 April 2026, in Czech](https://nukib.gov.cz/cs/infoservis/aktuality/2394-routery-tp-link-kompromitovany-ruskym-statnim-akterem-apt28/), [Apple on wi-fi router settings](https://support.apple.com/en-us/102766), [US Federal Trade Commission](https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network), [Canadian Centre for Cyber Security](https://cyber.gc.ca/en/guidance/routers-cyber-security-best-practices-itsap80019). Menu names differ between makers.
 - Backups and outages: [72 hours guide](https://www.72h.gov.cz/en), [backing up an iPhone to a computer](https://support.apple.com/en-us/108796), [money advice from the Czech cyber security agency, in Czech](https://echo24.cz/a/HJJzs/zpravy-domov-hotovost-vice-bank-i-karet-nukib-radi-jak-ochranit-sve-penize-v-dobe-kybernetickych-utoku)
 - Data leaks (in Czech): [guide by Seznam Zprávy](https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-prisel-vam-e-mail-o-uniku-dat-na-nic-neklikejte-a-postupujte-podle-navodu-323922) from 29 December 2026
 - Banks (in Czech): [Czech National Bank on fraud](https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/online-podvody-chrante-sve-penize/index.html), [Czech Banking Association figures](https://www.mesec.cz/aktuality/kybersmejdi-v-cesku-spachaji-v-prumeru-58-trestnych-cinu-denne/)

@@ -12,7 +12,7 @@ Návody platí pro iPhone s iOS 27. Nemusíš rozumět technice. Stačí jít kr
 
 1. **Aktualizuj iPhone (1 minuta).** Nastavení → Obecné → Aktualizace softwaru. Když tam něco čeká, nainstaluj to hned, nejpozději dnes v noci. Poslední verze je [27.3.1 z 21. prosince 2026](https://support.apple.com/cs-cz/100100).
 2. **Zapni Ochranu odcizených zařízení (3 minuty).** Zloděj, který zná tvůj kód, pak nezmění heslo k účtu Apple jen s ním. Postup je v části iPhone: zabezpečení.
-3. **Přidej ke Googlu druhý krok (5 minut).** Samotné heslo k e-mailu nestačí. Kdo má tvůj e-mail, obnoví si přes něj hesla i jinde.
+3. **Přidej ke Googlu druhý krok autentifikace (5 minut).** Samotné heslo k e-mailu nestačí. Kdo má tvůj e-mail, obnoví si přes něj hesla i jinde.
 4. **Sniž limity v bance a zapni upozornění (6 minut).** Když se něco pokazí, přijdeš o méně a dozvíš se to hned.
 5. **Ulož si telefonní číslo své banky (2 minuty).** Opiš ho ze zadní strany karty. Až ti někdo zavolá „z banky“, zavěsíš a zavoláš na tohle číslo.
 
@@ -30,12 +30,12 @@ Adresu myaccount.google.com vždycky napiš do prohlížeče ručně. Neklikej n
 
 ### Zapni dvoufázové ověření (5 minut)
 
-**Proč:** útočník, který zná tvoje heslo, se bez druhého kroku nedostane dovnitř.
+**Proč:** útočník, který zná tvoje heslo, se bez druhého kroku autentifikace nedostane dovnitř. Autentifikace je ověření, že jsi to opravdu ty.
 
 1. Otevři myaccount.google.com a přihlas se.
 2. Klepni na **Bezpečnost a přihlašování**.
 3. Najdi část **Jak se přihlašujete do Googlu** a zapni dvoufázové ověření.
-4. Jako druhý krok zvol výzvu v telefonu nebo ověřovací aplikaci. Kód v SMS ber jako nouzovku, protože [je zranitelnější přes telefonní číslo](https://support.google.com/accounts/answer/185839).
+4. Jako druhý krok autentifikace zvol výzvu v telefonu nebo ověřovací aplikaci. Kód v SMS ber jako nouzovku, protože [je zranitelnější přes telefonní číslo](https://support.google.com/accounts/answer/185839).
 5. Stáhni si záložní kódy, vytiskni je a dej k dokladům. Nenechávej je v e-mailu ani v poznámkách.
 
 **Jak poznáš, že to funguje:** přihlas se v anonymním okně. Google po hesle chce ještě druhé potvrzení.
@@ -256,7 +256,7 @@ Nejhorší scénář je zloděj, který odkoukal tvůj kód a pak ti vzal telefo
 1. Nejdřív aktualizuj iPhone.
 2. Odhlas se na všech zařízeních z e-mailu, sociálních sítí a dalších důležitých účtů. Pak se přihlas znovu.
 
-**Proč nestačí změnit heslo:** útok míří na už přihlášený prohlížeč. Nové heslo ani druhý krok ukradené přihlášení nezastaví, odhlášení ano.
+**Proč nestačí změnit heslo:** útok míří na už přihlášený prohlížeč. Nové heslo ani druhý krok autentifikace ukradené přihlášení nezastaví, odhlášení ano.
 
 **Ať tě to zbytečně neděsí:** útok je zatím nespolehlivý a iVerify k 31. prosinci neviděla, že by někomu opravdu ukradl data.
 
@@ -432,6 +432,78 @@ Když nechceš nic řešit, zůstaň u Safari a zapni v něm jednu novou volbu. 
 - **Anonymní okno** tě neskryje před webem, zaměstnavatelem ani operátorem. Jen po sobě nenechá historii v telefonu.
 - **Podvodnou stránku** nemusí poznat žádný prohlížeč. Banku si proto vždycky otevírej z aplikace, ne z odkazu.
 
+## Domácí router
+
+Router je krabička, přes kterou jde doma celý internet. V dubnu 2026 úřady upozornily, že ruská skupina ovládla routery TP-Link po celém světě. Nejvíc byly v ohrožení ty, které [měly pořád heslo z továrny](https://nukib.gov.cz/cs/infoservis/aktuality/2394-routery-tp-link-kompromitovany-ruskym-statnim-akterem-apt28/).
+
+**Geek level:** tady už měníš nastavení sítě a chybou se můžeš odpojit od internetu. Když si nejsi jistý, zvládni první dva návody a se zbytkem popros někoho zkušeného.
+
+### Dostaň se do nastavení
+
+1. Připoj iPhone k domácí wi-fi. Otevři Nastavení → Wi-Fi a klepni na „i“ u své sítě.
+2. Najdi položku Router nebo Směrovač a opiš číslo, které u ní je. Často začíná 192.168.
+3. Zadej ho do prohlížeče jako adresu. Některé routery se místo toho ovládají aplikací od výrobce.
+4. Přihlas se. Jméno a heslo bývají na štítku na routeru. Když tam nejsou, zavolej svému poskytovateli internetu.
+
+**Než něco změníš:** hledej „Záloha nastavení“ nebo „Backup“ a stáhni si kopii. Můžou v ní být hesla, tak ji nikomu neposílej.
+
+**Jak poznáš, že to funguje:** vidíš nastavení svého routeru a víš, jak se do něj vrátit.
+
+### Změň heslo správce a aktualizuj
+
+**Proč:** router má dvě hesla. S jedním se připojíš k wi-fi, s druhým se mění nastavení. Kdo má to druhé, [změní si i to první](https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network).
+
+1. Najdi heslo správce, anglicky Administrator. Nastav nové, dlouhé a jiné, než máš na wi-fi.
+2. Ulož ho do správce hesel.
+3. Najdi aktualizaci, anglicky Firmware Update. Nainstaluj ji a zapni automatické aktualizace, pokud je router umí.
+4. Zeptej se poskytovatele: „Dostává můj router ještě bezpečnostní aktualizace? A když ne, vyměníte mi ho?“
+
+**Jak poznáš, že to funguje:** staré heslo správce už tě dovnitř nepustí.
+
+### Oprav „Slabé zabezpečení“
+
+**Proč:** tohle hlášení na iPhonu neznamená krátké heslo. Router používá zastaralé šifrování a delší heslo to nespraví.
+
+1. V nastavení wi-fi najdi Zabezpečení, anglicky Security.
+2. Vyber **WPA3 Personal**. Je [nejbezpečnější](https://support.apple.com/cs-cz/102766).
+3. Když se pak nepřipojí starší zařízení, zvol WPA2/WPA3 Transitional.
+4. Když router neumí ani to, zvol WPA2 Personal (AES). Všemu s názvem WEP nebo TKIP se vyhni.
+
+**Jak poznáš, že to funguje:** iPhone už u tvé sítě slabé zabezpečení nehlásí.
+
+### Zjisti, kdo je na tvé wi-fi
+
+1. Otevři seznam připojených zařízení, anglicky Connected Devices.
+2. Některé neznáš? Nejdřív vyluč svoje. Vypni wi-fi na svém telefonu, počkej dvě minuty a podívej se na seznam z jiného zařízení. Když položka zmizela, byl to tvůj telefon.
+3. Když je zařízení opravdu cizí, změň heslo k wi-fi. Všechno svoje pak připojíš znovu.
+4. Pokud to router umí, zapni si upozornění na nová zařízení.
+
+**Jak poznáš, že to funguje:** u každého zařízení v seznamu víš, čí je.
+
+### Dej hostům a chytré domácnosti vlastní síť
+
+**Proč:** návštěva ani chytrá žárovka nepotřebují vidět tvůj počítač. [Oddělená síť](https://cyber.gc.ca/en/guidance/routers-cyber-security-best-practices-itsap80019) je pustí jen na internet.
+
+1. Zapni síť pro hosty, anglicky Guest Network, a dej jí vlastní heslo.
+2. Hostům nech vypnutý přístup do místní sítě, anglicky Local Network Access.
+3. Kamery, zásuvky a televizi přesouvej po jednom a pokaždé zkus, jestli fungují. Z oddělené sítě nemusí jít posílat video z telefonu na televizi.
+4. Když síť pro hosty vypínáš časovačem, kamery na ní nenechávej. Odpojily by se taky.
+
+**Jak poznáš, že to funguje:** z telefonu na síti pro hosty nenajdeš domácí tiskárnu.
+
+### Vypni, co nepoužíváš
+
+Měň vždycky jen jednu věc a pak zkontroluj, že internet dál jede.
+
+1. **Vzdálená správa**, anglicky Remote Management nebo Web Access from WAN. Vypni ji, ať se nastavení nedá měnit z internetu. Z domova se do něj dostaneš dál.
+2. **WPS**, připojení tlačítkem nebo krátkým číslem. To číslo [jde uhodnout zkoušením](https://cyber.gc.ca/en/guidance/routers-cyber-security-best-practices-itsap80019).
+3. **UPnP**. Zařízení si přes něj sama otevírají cestu z internetu k tobě domů, a [umí to zneužít i škodlivý program](https://cyber.gc.ca/en/guidance/universal-plug-play-itsap00008). Po vypnutí vyzkoušej hry po internetu.
+4. **Přesměrování portů**, anglicky Port Forwarding. Smaž jen pravidla, u kterých víš, k čemu byla, třeba pro kameru, kterou už nemáš.
+
+**Restart není reset:** restart znamená router vypnout a zapnout. Tlačítko Reset vrátí tovární nastavení a všechno smaže.
+
+**Jak poznáš, že to funguje:** internet, televize i hry jedou jako dřív a vzdálená správa je vypnutá.
+
 ## Zálohy a 72 hodin
 
 Ostatní návody tě chrání před útokem. Tyhle jsou pro chvíli, kdy něco přestane fungovat: telefon, banka, internet nebo elektřina.
@@ -443,7 +515,7 @@ Oficiální příručku, jak vydržet první tři dny, najdeš na [72h.gov.cz](h
 **Proč:** nastavení se časem rozejde s tím, jak žiješ. Dej si do kalendáře jeden den, třeba začátek ledna.
 
 1. **Hesla:** vyměň uniklá, opakovaná a krátká. Postup je v části Hesla a správci hesel.
-2. **Druhý krok:** zkontroluj, že ho má e-mail, účet Apple, banka, WhatsApp a sociální sítě.
+2. **Druhý krok autentifikace:** zkontroluj, že ho má e-mail, účet Apple, banka, WhatsApp a sociální sítě.
 3. **Banka:** projdi limity a upozornění. Na nákupy na internetu si pořiď virtuální kartu.
 4. **Zálohy:** udělej novou a zkus z ní něco otevřít.
 5. **Domácnost:** přepočítej hotovost a zkontroluj zásoby.
@@ -699,6 +771,7 @@ Obsah odpovídá stavu k 1. lednu 2027. Uvedené minuty jsou odhad pro člověka
 - Odkazy a WhatsApp: [varování Policie ČR, zveřejnila obec Hradčany](https://www.obechradcany.cz/aktuality/varovani-policie-cr), [převzetí účtu WhatsApp](https://chybelomalo.cz/podvody/prevzeti-whatsapp-uctu/). Oficiální nápověda WhatsAppu nebyla při kontrole dostupná, postup proto vychází z návodů jiných autorů.
 - Útok na iPhony z prosince 2026, anglicky: [rozbor firmy iVerify](https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit), [CBS News](https://www.cbsnews.com/news/iphone-vulnerable-hackers-update-ios-27/), [The Independent](https://www.independent.co.uk/tech/iphone-update-security-hacker-ai-cyber-attacks-b3110930.html), [přehled aktualizací Applu](https://support.apple.com/en-us/100100)
 - Antivirus: [britský úřad pro kybernetickou bezpečnost, anglicky](https://www.ncsc.gov.uk/guidance/what-is-an-antivirus-product), [Microsoft o Zabezpečení Windows](https://support.microsoft.com/cs-CZ/Windows/Security/windows-security/stay-protected-with-the-windows-security-app), [Apple o podvodných oknech](https://support.apple.com/cs-cz/102568)
+- Router: [upozornění NÚKIB z 8. dubna 2026](https://nukib.gov.cz/cs/infoservis/aktuality/2394-routery-tp-link-kompromitovany-ruskym-statnim-akterem-apt28/), [Apple o nastavení wi-fi routerů](https://support.apple.com/cs-cz/102766), [americký úřad na ochranu spotřebitelů, anglicky](https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network), [kanadský úřad pro kybernetickou bezpečnost, anglicky](https://cyber.gc.ca/en/guidance/routers-cyber-security-best-practices-itsap80019). Názvy v nabídkách se u výrobců liší.
 - Zálohy a výpadky: [příručka 72 hodin](https://www.72h.gov.cz/cs), [záloha iPhonu do počítače](https://support.apple.com/cs-cz/108796), [doporučení NÚKIB k penězům](https://echo24.cz/a/HJJzs/zpravy-domov-hotovost-vice-bank-i-karet-nukib-radi-jak-ochranit-sve-penize-v-dobe-kybernetickych-utoku) z 30. prosince 2026
 - Úniky dat: [návod Seznam Zpráv](https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-prisel-vam-e-mail-o-uniku-dat-na-nic-neklikejte-a-postupujte-podle-navodu-323922) z 29. prosince 2026
 - Banky: [Česká národní banka o podvodech](https://www.cnb.cz/cs/dohled-financni-trh/ochrana-spotrebitele/online-podvody-chrante-sve-penize/index.html), [čísla České bankovní asociace](https://www.mesec.cz/aktuality/kybersmejdi-v-cesku-spachaji-v-prumeru-58-trestnych-cinu-denne/)

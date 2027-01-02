@@ -6,11 +6,11 @@ NEWS=json.load(open('novinky.json')); _ch=novinky.zkontroluj(NEWS)
 if _ch: sys.exit('Novinky neprošly: '+'; '.join(_ch))
 T={
 'cs':dict(name='Zamkni si to',title='Zamkni si to: jak zabezpečit Google, banku a iPhone',desc='Návody krok za krokem pro běžné lidi: Google účet, hesla, banka, podvodné odkazy, WhatsApp, iPhone a soukromí. Začni pěti kroky za 17 minut.',
- lead2='Projdi je popořadě. U většiny je odkaz na podrobný návod.',sos='Podvedli mě',skip='Přeskočit na obsah',five='Začni tady: 17 minut',cnt='Hotovo {} z 5',keep='Odškrtnuté kroky zůstanou jen v tvém prohlížeči. Časy jsou odhad.',mins=lambda n:f'{n} '+('minuta' if n==1 else 'minuty' if 1<n<5 else 'minut'),ok='Jak poznáš',src='Zdroje a ověření',autor='Napsal Martin Pošta.',by='Průvodce je nezávislý, Apple, Google ani banky se na něm nepodílely.',priv='Web nemá cookies ani měření návštěvnosti.',other='English',ol='en',part='cast',sub=dict(antivirus='Počítač a iPhone',vypadky='Fotky, hotovost, zásoby',myty='Šest rad ze sítí',telefonaty='Bankéř a policista',zpravy='Kurýr a bazar',stalo='Krádež, únik dat'),checked='Platí pro iPhone s iOS 27. Ověřeno 1. ledna 2027.',min='min',always='Platí vždycky:',nb='Nezávazná laická doporučení.'),
+ lead2='Projdi je popořadě. U většiny je odkaz na podrobný návod.',sos='Podvedli mě',skip='Přeskočit na obsah',five='Začni tady: 17 minut',cnt='Hotovo {} z 5',keep='Odškrtnuté kroky zůstanou jen v tvém prohlížeči. Časy jsou odhad.',mins=lambda n:f'{n} '+('minuta' if n==1 else 'minuty' if 1<n<5 else 'minut'),ok='Jak poznáš',src='Zdroje a ověření',autor='Vytvořil <a href="https://www.martinposta.cz" rel="noopener">Martin Pošta</a>.',by='Průvodce je nezávislý, Apple, Google ani banky se na něm nepodílely.',priv='Web nemá cookies ani měření návštěvnosti.',other='English',ol='en',part='cast',sub=dict(antivirus='Počítač a iPhone',vypadky='Fotky, hotovost, zásoby',myty='Šest rad ze sítí',telefonaty='Bankéř a policista',zpravy='Kurýr a bazar',stalo='Krádež, únik dat'),checked='Platí pro iPhone s iOS 27. Ověřeno 1. ledna 2027.',min='min',always='Platí vždycky:',nb='Nezávazná laická doporučení.'),
 'en':dict(name='Lock it down',title='Lock it down: secure your Google Account, bank and iPhone',desc='Step-by-step guides for ordinary people: Google Account, passwords, bank, scam links, WhatsApp, iPhone and privacy. Start with five steps in 17 minutes.',
- lead2='Go through them in order. Most have a link to a detailed guide.',sos='Scammed?',skip='Skip to content',five='Start here: 17 minutes',cnt='{} of 5 done',keep='Ticked steps stay only in your browser. Times are estimates.',mins=lambda n:f'{n} minute'+'s'*(n!=1),ok='How you know',src='Sources and checks',autor='Written by Martin Pošta.',by='This guide is independent. Apple, Google and the banks had no part in it.',priv='This site has no cookies and no visitor tracking.',other='Česky',ol='cs',part='part',sub=dict(antivirus='Computer and iPhone',vypadky='Photos, cash, supplies',myty='Six tips from social media',telefonaty='Banker and police officer',zpravy='Courier and buyer',stalo='Theft, data leaks'),checked='For iPhones with iOS 27. Checked on 1 January 2027.',min='min',always='Always true:',nb='Non-binding advice from a layperson.')}
-IDS=['start','google','hesla','banka','iphone','antivirus','soukromi','prohlizece','vypadky','myty','telefonaty','zpravy','whatsapp','stalo','zdroje','upozorneni']
-IDE=['start','google','passwords','bank','iphone','antivirus','privacy','browsers','outages','myths','calls','messages','whatsapp','help','sources','disclaimer']
+ lead2='Go through them in order. Most have a link to a detailed guide.',sos='Scammed?',skip='Skip to content',five='Start here: 17 minutes',cnt='{} of 5 done',keep='Ticked steps stay only in your browser. Times are estimates.',mins=lambda n:f'{n} minute'+'s'*(n!=1),ok='How you know',src='Sources and checks',autor='Created by <a href="https://www.martinposta.cz" rel="noopener">Martin Pošta</a>.',by='This guide is independent. Apple, Google and the banks had no part in it.',priv='This site has no cookies and no visitor tracking.',other='Česky',ol='cs',part='part',sub=dict(antivirus='Computer and iPhone',vypadky='Photos, cash, supplies',myty='Six tips from social media',telefonaty='Banker and police officer',zpravy='Courier and buyer',stalo='Theft, data leaks'),checked='For iPhones with iOS 27. Checked on 1 January 2027.',min='min',always='Always true:',nb='Non-binding advice from a layperson.')}
+IDS=['start','google','hesla','banka','iphone','antivirus','soukromi','prohlizece','router','vypadky','myty','telefonaty','zpravy','whatsapp','stalo','zdroje','upozorneni']
+IDE=['start','google','passwords','bank','iphone','antivirus','privacy','browsers','router','outages','myths','calls','messages','whatsapp','help','sources','disclaimer']
 FS=['start','prihlaseni','pristupy','aplikace','zarizeni','ai','platby','lide','stalo','zdroje','upozorneni']
 FE=['start','sign-in','access','apps','devices','ai','payments','people','attacked','sources','disclaimer']
 # čtyři pohledy: pro jednotlivce a pro firmu, česky a anglicky
@@ -86,13 +86,15 @@ SLF={**SL,'stalo':('napadli-nas','attacked')}
 FBU={'cs':'/pripominky/','en':'/en/feedback/'}
 def url(v,k):
     vw=V[v]; m=(SLF if v.endswith('f') else SL).get(k); return vw['url']+(m[vw['lang']=='en'] if m else vw['ids'][vw['key'].index(k)])+'/'
+GEEK={'router'}  # kapitoly pro pokročilé, v menu i nadpisu mají značku
+gk=lambda k:' <span class="gk">geek</span>' if k in GEEK else ''
 U4=dict(
 cs=dict(h='Co potřebuješ?',p='Vyber si, co teď řešíš. Nemusíš rozumět technice.',all='Všechny návody',why='Proč to vzniklo',
  ways=[('start','Chci to nejdůležitější','Pět kroků za 17 minut, které zamknou telefon, e-mail a banku. Odškrtáváš je a vidíš, co ještě zbývá.'),('zpravy','Je tahle zpráva podvod?','Podle čeho poznáš falešnou zprávu, kurýra, kupce z bazaru nebo QR kód a co s nimi udělat.'),('stalo','Někdo mě právě podvedl','Co udělat hned, když jsi poslal peníze, řekl někomu kód, zadal údaje na falešné stránce nebo ti ukradli telefon.')],
- groups=[('Účty a hesla',['google','hesla','whatsapp']),('Telefon a počítač',['iphone','soukromi','prohlizece','antivirus']),('Peníze a domácnost',['banka','vypadky']),('Podvody',['telefonaty','zpravy','myty','stalo'])]),
+ groups=[('Účty a hesla',['google','hesla','whatsapp']),('Telefon a počítač',['iphone','soukromi','prohlizece','antivirus','router']),('Peníze a domácnost',['banka','vypadky']),('Podvody',['telefonaty','zpravy','myty','stalo'])]),
 en=dict(h='What do you need?',p='Pick one. You do not need to be good with technology.',all='All guides',why='Why this exists',
  ways=[('start','I want the essentials','Five steps in 17 minutes that lock your phone, email and bank. Tick them off and see what is left.'),('zpravy','Is this message a scam?','How to recognise a fake message, courier, buyer or QR code, and what to do.'),('stalo','I have just been scammed','What to do right away if you sent money, told someone a code or had your phone stolen.')],
- groups=[('Accounts and passwords',['google','hesla','whatsapp']),('Phone and computer',['iphone','soukromi','prohlizece','antivirus']),('Money and home',['banka','vypadky']),('Scams',['telefonaty','zpravy','myty','stalo'])]),
+ groups=[('Accounts and passwords',['google','hesla','whatsapp']),('Phone and computer',['iphone','soukromi','prohlizece','antivirus','router']),('Money and home',['banka','vypadky']),('Scams',['telefonaty','zpravy','myty','stalo'])]),
 csf=dict(h='Co ve firmě řešíš?',p='Návody pro menší firmy, které nemají vlastního ajťáka.',all='Všechny návody',
  ways=[('start','Chceme začít','Pět kroků, které firmu ochrání nejvíc. Dva z nich zvládneš ještě dnes, i bez ajťáka.'),('platby','Je tahle platba v pořádku?','Jak ověřit fakturu s novým číslem účtu nebo naléhavou žádost od šéfa, než peníze odejdou.'),('stalo','Právě nás napadli','Koho zavolat a co udělat hned, když odešly peníze, někdo je ve firemním účtu nebo unikla data.')],
  groups=[('Nastav firmu',['prihlaseni','pristupy','aplikace','zarizeni','ai']),('Podvody a lidé',['platby','lide','stalo'])]),
@@ -142,7 +144,7 @@ def site(v):
     # úvod
     wh,wt=re.search(r'^\*\*(.+?):\*\* (.+)$',topt,re.M).groups()
     ways=''.join(f'<li><a class="{c}" href="{url(v,k)}"><b>{inl(a)}</b><span>{inl(b)}</span></a></li>' for c,(k,a,b) in zip(('blue','ink','red'),u['ways']))
-    gr=''.join(f'<section><h3>{inl(n)}</h3><ul>'+''.join(f'<li><a href="{url(v,k)}"><b>{inl(C[k][0])}</b><span>{note(k)}</span></a></li>' for k in g)+'</ul></section>' for n,g in u['groups'])
+    gr=''.join(f'<section><h3>{inl(n)}</h3><ul>'+''.join(f'<li><a href="{url(v,k)}"><b>{inl(C[k][0])}{gk(k)}</b><span>{note(k)}</span></a></li>' for k in g)+'</ul></section>' for n,g in u['groups'])
     out['']=(top(v,V[tw]['url'],v)+f'''<main id="obsah">
 <section class="home container"><h1>{inl(u['h'])}</h1><p class="lead">{inl(u['p'])}</p><ul class="ways">{ways}</ul></section>
 <section class="guides container" id="navody"><h2>{inl(u['all'])}</h2><div class="groups n{len(u['groups'])}">{gr}</div></section>
@@ -161,7 +163,7 @@ def site(v):
     # kapitoly
     for n,k in enumerate(order):
         h,c=C[k]; intro,gs=split(c,'###'); al=k=='stalo'; ok='~~' if al else t['ok']
-        side=f'<nav class="side" aria-label="{u["all"]}">'+''.join(f'<p>{inl(gn)}</p><ul>'+''.join(f'<li><a href="{url(v,x)}"{" aria-current=\"page\"" if x==k else ""}>{inl(C[x][0])}</a></li>' for x in g)+'</ul>' for gn,g in u['groups'])+'</nav>'
+        side=f'<nav class="side" aria-label="{u["all"]}">'+''.join(f'<p>{inl(gn)}</p><ul>'+''.join(f'<li><a href="{url(v,x)}"{" aria-current=\"page\"" if x==k else ""}>{inl(C[x][0])}{gk(x)}</a></li>' for x in g)+'</ul>' for gn,g in u['groups'])+'</nav>'
         if k=='myty':
             ms=''
             for g,b in gs:
@@ -175,8 +177,8 @@ def site(v):
                 body+=f'<details id="navod-{i}"{" open" if len(gs)==1 or (al and i==1) else ""}><summary><h2>{inl(nm)}</h2>{"<span class=t>"+inl(tm)+"</span>" if tm else ""}</summary><div class="body">{blocks(b.splitlines(),ok)}</div></details>\n'
             body+='</div>'
         pr,nx=order[n-1] if n else None,order[n+1] if n+1<len(order) else None
-        nav=f'<nav class="next" aria-label="{"Další návody" if cs else "More guides"}">'+(f'<a href="{url(v,pr)}" rel="prev"><span>{"Předchozí" if cs else "Previous"}</span><b>{inl(C[pr][0])}</b></a>' if pr else '')+(f'<a href="{url(v,nx)}" rel="next"><span>{"Další" if cs else "Next"}</span><b>{inl(C[nx][0])}</b></a>' if nx else '')+f'</nav><a class="back" href="{vw["url"]}#navody">{inl(u["all"])}</a>'
-        out[k]=(top(v,url(tw,k),v,1,pomoc=al)+f'''<main id="obsah"><div class="chapter{' alarm' if al else ''}"><div class="container cols"><div class="intro"><p class="crumb"><a href="{vw['url']}#navody">{inl(u['all'])}</a> <span aria-hidden="true">›</span> {inl(grp[k])}</p><h1>{inl(h)}</h1><div class="text">{blocks(intro.splitlines(),ok)}</div>{'' if al else side}</div><div class="guide">{body}{'' if al else nav}</div></div></div>{f'<div class="container after">{nav}</div>' if al else ''}</main>
+        nav=f'<nav class="next" aria-label="{"Další návody" if cs else "More guides"}">'+(f'<a href="{url(v,pr)}" rel="prev"><span>{"Předchozí" if cs else "Previous"}</span><b>{inl(C[pr][0])}{gk(pr)}</b></a>' if pr else '')+(f'<a href="{url(v,nx)}" rel="next"><span>{"Další" if cs else "Next"}</span><b>{inl(C[nx][0])}{gk(nx)}</b></a>' if nx else '')+f'</nav><a class="back" href="{vw["url"]}#navody">{inl(u["all"])}</a>'
+        out[k]=(top(v,url(tw,k),v,1,pomoc=al)+f'''<main id="obsah"><div class="chapter{' alarm' if al else ''}"><div class="container cols"><div class="intro"><p class="crumb"><a href="{vw['url']}#navody">{inl(u['all'])}</a> <span aria-hidden="true">›</span> {inl(grp[k])}</p><h1>{inl(h)}{gk(k)}</h1><div class="text">{blocks(intro.splitlines(),ok).replace('<p><b>Geek level:</b>','<p class="geek"><b>Geek level:</b>')}</div>{'' if al else side}</div><div class="guide">{body}{'' if al else nav}</div></div></div>{f'<div class="container after">{nav}</div>' if al else ''}</main>
 '''+foot(v),f"{h} | {t['h1']}",plain(intro.split('\n')[0])[:200] or t['desc'])
     # zdroje a upozornění
     out['zdroje']=(top(v,url(tw,'zdroje'),v,1)+f'''<main id="obsah"><section class="src"><div class="container two"><div class="head"><h1>{t['src']}</h1></div><div>{blocks(C['zdroje'][1].splitlines(),'~~')}</div></div></section>

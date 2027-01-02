@@ -7,7 +7,7 @@
 1. **Introduce call-backs for money (today).** Check a changed bank account or an unusual payment by calling a number you already have.
 2. **Tell people who to call (today).** One name and one phone number for the moment something goes wrong.
 3. **Remove access for people who left (this week).** Email, shared files, social media and the till.
-4. **Turn on a second step for everyone's email (this month).** Start with yourself, finance and administrators.
+4. **Turn on a second authentication step for everyone's email (this month).** Start with yourself, finance and administrators.
 5. **Disconnect apps nobody knows (this month).** Every connected app holds a key to your mail and files.
 
 Always true: **When it is about money or access and someone rushes you, hang up and call back on a number you already have.**
@@ -20,14 +20,14 @@ You do most of this once. After that, a short check every quarter is enough.
 
 Company email opens everything else. A scammer needs only one account.
 
-### Turn on a second step for everyone
+### Turn on a second authentication step for everyone
 
 **Why:** someone who steals only a password does not get in.
 
 1. Start with the people who can do the most: management, finance, administrators and assistants.
 2. Give them a passkey, which means signing in with a fingerprint or face. It does not work on a fake page.
 3. For the others, an authenticator app is enough to begin with. Keep text-message codes only where a service offers nothing better.
-4. Announce a date after which nobody signs in without a second step. That includes you.
+4. Announce a date after which nobody signs in without a second authentication step. That includes you.
 5. Continue with other systems: accounting, customer database, social media, domain and website.
 
 **How you know it works:** the administrator shows you a list of people and every one of them has it turned on.
@@ -82,7 +82,7 @@ An administrator can do everything in a system, so it is the most valuable accou
 
 ## Connected apps
 
-When someone taps “Allow access to Google”, they give another company a key. It works without a password and without a second step until someone revokes it.
+When someone taps “Allow access to Google”, they give another company a key. It works without a password and without a second authentication step until someone revokes it.
 
 ### Why one app is enough
 
@@ -239,7 +239,7 @@ Feel free to copy them. The last rule works only if nobody is punished for repor
 ### A half-hour training
 
 1. Five minutes: one real story and the rules.
-2. Ten minutes: everyone turns on the second step on the spot. Be ready for older phones.
+2. Ten minutes: everyone turns on the second authentication step on the spot. Be ready for older phones.
 3. Ten minutes: read out three scam situations and let people say what they would do. A fake boss, fake support, a fake police officer.
 4. Five minutes: everyone saves the number to call.
 

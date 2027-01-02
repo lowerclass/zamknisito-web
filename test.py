@@ -85,6 +85,10 @@ try:
         vid_=lambda s:g.locator(s).count()>0 and g.locator(s).first.is_visible()
         sir=vid_('.top .all') and not vid_('.back'); g.set_viewport_size({'width':390,'height':800}); uz=not vid_('.top .all') and (vid_('.back')==(g.locator('.next').count()>0)) and g.evaluate('[...document.querySelectorAll(".top nav a")].filter(e=>e.offsetWidth).every(e=>e.offsetWidth>=44&&e.offsetHeight>=44)')
         ok(path+' menu vpravo: jeden řádek, cesta k návodům na počítači nahoře a na mobilu dole',max(v_)<=66 and sir and uz,(v_,sir,uz))
+    for l_,ro in(('/','/router/'),('/en/','/en/router/')):
+        g.set_viewport_size({'width':1280,'height':800}); g.goto(U+l_); m1=g.evaluate('[...document.querySelectorAll(".groups a")].filter(a=>a.querySelector(".gk")).map(a=>a.getAttribute("href"))'); g.goto(U+ro); m2=g.evaluate('[...document.querySelectorAll(".side a")].filter(a=>a.querySelector(".gk")).map(a=>a.getAttribute("href"))')
+        ok(ro+' router má značku geek v obsahu, v menu i v nadpisu a upozornění je vidět',m1==m2==[ro] and g.locator('h1 .gk').count()==1 and g.is_visible('.geek') and g.locator('details').count()==6,(m1,m2))
+    ok('jméno autora je odkaz na jeho web',all('<a href="https://www.martinposta.cz" rel="noopener">Martin Pošta</a>.' in open('dist'+x+'index.html').read() for x in UVOD))
     jm={x:open('dist'+x+'index.html').read().count('Martin Pošta') for x in VSE}; ok('jméno autora je jen jednou na úvodu a u zdrojů',all(v==(1 if x in UVOD or 'zdroje/' in x or 'sources/' in x else 0) for x,v in jm.items()),{x:v for x,v in jm.items() if v})
     for path in KROKY: g.goto(U+path); ok(path+' pět kroků a jedno pravidlo',g.locator('.five li').count()==5 and g.locator('.five .rule').count()==1)
     g.goto(U+'/zacni/'); g.locator('#k0').focus(); g.keyboard.press('Space'); ok('klávesnice odškrtne krok',g.inner_text('output')=='Hotovo 1 z 5')
