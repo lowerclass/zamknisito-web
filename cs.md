@@ -436,7 +436,7 @@ Když nechceš nic řešit, zůstaň u Safari a zapni v něm jednu novou volbu. 
 
 Router je krabička, přes kterou jde doma celý internet. V dubnu 2026 úřady upozornily, že ruská skupina ovládla routery TP-Link po celém světě. Nejvíc byly v ohrožení ty, které [měly pořád heslo z továrny](https://nukib.gov.cz/cs/infoservis/aktuality/2394-routery-tp-link-kompromitovany-ruskym-statnim-akterem-apt28/).
 
-**Geek level:** tady už měníš nastavení sítě a chybou se můžeš odpojit od internetu. Když si nejsi jistý, zvládni první dva návody a se zbytkem popros někoho zkušeného.
+**Geek mode:** tady už měníš nastavení sítě a chybou se můžeš odpojit od internetu. Když si nejsi jistý, zvládni první dva návody a se zbytkem popros někoho zkušeného.
 
 ### Dostaň se do nastavení
 

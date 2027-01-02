@@ -434,7 +434,7 @@ If you do not want to fiddle with anything, stay with Safari and turn on one new
 
 The router is the box all your internet at home goes through. In April 2026 authorities warned that a Russian group had taken over TP-Link routers around the world. Those most at risk [still had the factory password](https://nukib.gov.cz/cs/infoservis/aktuality/2394-routery-tp-link-kompromitovany-ruskym-statnim-akterem-apt28/).
 
-**Geek level:** here you change network settings, and a mistake can cut you off from the internet. If you are not sure, do the first two guides and ask someone experienced for help with the rest.
+**Geek mode:** here you change network settings, and a mistake can cut you off from the internet. If you are not sure, do the first two guides and ask someone experienced for help with the rest.
 
 ### Get into the settings
 
