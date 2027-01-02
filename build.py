@@ -1,9 +1,6 @@
-import re,html,os,base64,json,sys,unicodedata
+import re,html,os,base64,json,sys
 ROOT=os.path.dirname(os.path.abspath(__file__)); os.chdir(ROOT)
 SITE=sys.argv[1].rstrip('/') if len(sys.argv)>1 else ''
-import novinky
-NEWS=json.load(open('novinky.json')); _ch=novinky.zkontroluj(NEWS)
-if _ch: sys.exit('Novinky neprošly: '+'; '.join(_ch))
 T={
 'cs':dict(name='Zamkni si to',title='Zamkni si to: jak zabezpečit Google, banku a iPhone',desc='Návody krok za krokem pro běžné lidi: Google účet, hesla, banka, podvodné odkazy, WhatsApp, iPhone a soukromí. Začni pěti kroky za 17 minut.',
  lead2='Projdi je popořadě. U většiny je odkaz na podrobný návod.',sos='Podvedli mě',skip='Přeskočit na obsah',five='Začni tady: 17 minut',cnt='Hotovo {} z 5',keep='Odškrtnuté kroky zůstanou jen v tvém prohlížeči. Časy jsou odhad.',mins=lambda n:f'{n} '+('minuta' if n==1 else 'minuty' if 1<n<5 else 'minut'),ok='Jak poznáš',src='Zdroje a ověření',autor='Vytvořil <a href="https://www.martinposta.cz" target="_blank" rel="noopener" title="Otevře se v novém okně">Martin Pošta</a>.',by='Průvodce je nezávislý, Apple, Google ani banky se na něm nepodílely.',priv='Web nemá cookies ani měření návštěvnosti.',other='English',ol='en',part='cast',sub=dict(antivirus='Počítač a iPhone',vypadky='Fotky, hotovost, zásoby',myty='Šest rad ze sítí',telefonaty='Bankéř a policista',zpravy='Kurýr a bazar',stalo='Krádež, únik dat'),checked='Platí pro iPhone s iOS 27. Ověřeno 1. ledna 2027.',min='min',always='Platí vždycky:',nb='Nezávazná laická doporučení.'),
@@ -23,24 +20,9 @@ T['cs'].update(fb=dict(id='napis',h='Máš nápad nebo jsi našel chybu?',p='Nap
  priv='Nepiš sem hesla, kódy ani čísla karet. Zprávu uvidím já, uloží se u služby Netlify, na které web běží. Až ji vyřídím, smažu ji.',act='/dekuji/',form='pripominky-cesky',foot='Napiš mi připomínku'))
 T['en'].update(fb=dict(id='feedback',h='Have an idea or found a mistake?',p='Tell me what is unclear, what is wrong or what is missing.',warn='If someone has just scammed you, do not write here. Call your bank and the police.',msg='Your comment',mail='Email, only if you want a reply',trap='Leave this field empty',send='Send comment',
  priv='Do not write passwords, codes or card numbers here. I will read the message. It is stored with Netlify, the service that runs this site. I will delete it once it is dealt with.',act='/en/thanks/',form='pripominky-anglicky',foot='Send me a comment'))
-T['cs'].update(nw=dict(id='novinky',h='Novinky',p='Nové hrozby a co s nimi udělat. Přehled sestavuje umělá inteligence z uvedených zdrojů.',do='Co udělat:',src='Zdroje:',src1='Zdroj:',go='Otevřít návod',all='Všechny novinky',lead='Nové hrozby a co s nimi udělat.',newer='Novější',older='Starší',page='Strana',of='z',pages='Stránky novinek',title='Novinky: nové hrozby a co s nimi udělat'))
-T['en'].update(nw=dict(id='news',h='News',p='New threats and what to do about them. Artificial intelligence compiles this overview from the sources listed.',do='What to do:',src='Sources:',src1='Source:',go='Open the guide',all='All news',lead='New threats and what to do about them.',newer='Newer',older='Older',page='Page',of='of',pages='News pages',title='News: new threats and what to do about them'))
-MES='ledna února března dubna května června července srpna září října listopadu prosince'.split(); MON='January February March April May June July August September October November December'.split()
-NA=5  # novinek na stránku
-NP=[NEWS[k:k+NA] for k in range(0,len(NEWS),NA)]
-NU={'cs':'/novinky/','en':'/en/news/'}
-nurl=lambda lang,k:NU[lang]+(f'{k}/' if k>1 else '')
-def when(n,lang):
-    y,m,d=map(int,n['datum'].split('-')); w=f'{d}. {MES[m-1]} {y}' if lang=='cs' else f'{d} {MON[m-1]} {y}'
-    return f'<time datetime="{n["datum"]}">{w}</time>'
-def slug(n,lang): return lang+'-'+re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',n[lang]['nadpis']).encode('ascii','ignore').decode().lower()).strip('-')
-def article(n,lang):
-    q=T[lang]['nw']; x=n[lang]; z=', '.join(f'<a href="{html.escape(u)}" rel="noopener">{html.escape(a)}</a>' for a,u in n['zdroje'])
-    a=url(lang,n['navod'])
-    return f'<article id="{slug(n,lang)}"><p class="when">{when(n,lang)}</p><h2>{inl(x["nadpis"])}</h2><p>{inl(x["co"])}</p><p><b>{q["do"]}</b> {inl(x["udelej"])} <a href="{a}">{q["go"]}</a></p><p class="from">{q["src"] if len(n["zdroje"])>1 else q["src1"]} {z}</p></article>'
 def tabs(cur,lang,sub=0):
     o=''
-    for k,lb,u in((lang,T[lang]['tab'],V[lang]['url']),(lang+'f',T[lang+'f']['tab'],V[lang+'f']['url']),(lang+'n1',T[lang]['nw']['h'],NU[lang])):
+    for k,lb,u in((lang,T[lang]['tab'],V[lang]['url']),(lang+'f',T[lang+'f']['tab'],V[lang+'f']['url'])):
         o+=f'<span aria-current="page">{lb}</span>' if k==cur and not sub else f'<a href="{u}"{' aria-current="true"' if k==cur else ''}>{lb}</a>'
     return o
 def top(v,twin,cur,sub=0,obsah='obsah',pomoc=0):
@@ -54,24 +36,6 @@ def top(v,twin,cur,sub=0,obsah='obsah',pomoc=0):
 def foot(v,autor=0):
     lang=V[v]['lang']; t=T[v]
     return f'<footer class="container foot"><p>{t["autor"]+" " if autor else ""}{t["by"]} {t["priv"]}</p><p class="links"><a href="{FBU[lang]}">{t["fb"]["foot"]}</a> <a href="{url(v,"zdroje")}">{"Zdroje a upozornění" if lang=="cs" else "Sources and disclaimer"}</a></p></footer>'
-def pager(lang,k):
-    N=len(NP); q=T[lang]['nw']
-    if N<2: return ''
-    def a(i,lb,c='',lab=''):
-        lab=f' aria-label="{lab}"' if lab else ''
-        return f'<a href="{nurl(lang,i)}"{c}{lab}>{lb}</a>'
-    o=a(k-1,q['newer'],' class="step"') if k>1 else ''; last=0
-    for i in range(1,N+1):
-        if i in(1,N) or abs(i-k)<2:
-            if i-last>1: o+='<span class="gap" aria-hidden="true">…</span>'
-            o+=f'<span class="now" aria-current="page">{i}</span>' if i==k else a(i,i,'',f'{q["page"]} {i}'); last=i
-    if k<N: o+=a(k+1,q['older'],' class="step"')
-    return f'<nav class="pages" aria-label="{q["pages"]}">{o}</nav>'
-def newspage(lang,k):
-    global LANG; LANG=lang; q=T[lang]['nw']; en='en' if lang=='cs' else 'cs'
-    return top(lang,nurl(en,k),lang+'n1',k>1)+f'''<main id="obsah"><section class="ch news"><div class="container two"><div class="head"><h1>{q['h']}</h1><p>{inl(q['p'])}</p>{f'<p>{q["page"]} {k} {q["of"]} {len(NP)}</p>' if len(NP)>1 else ''}</div><div>{''.join(article(n,lang) for n in NP[k-1])}{pager(lang,k)}</div></div></section></main>
-'''+foot(lang)
-def ntitle(lang,k): return f'{T[lang]["nw"]["title"]}'+(f', {T[lang]["nw"]["page"].lower()} {k}' if k>1 else '')
 T['csf']={**T['cs'],**dict(h1='Zamkni firmu',tab='Pro firmu',title='Zamkni firmu: základní zabezpečení pro menší firmy',desc='Bezpečnost pro menší firmy bez vlastního ajťáka: přihlašování, přístupy, aplikace, AI, falešné platby a co dělat po útoku. Začni pěti kroky.',
  lead2='Projdi je popořadě. První dva zvládneš ještě dnes.',sos='Napadli nás',five='Začni tady: pět kroků',keep='Odškrtnuté kroky zůstanou jen v tvém prohlížeči.',checked='Ověřeno 1. ledna 2027.',
  sub=dict(prihlaseni='Druhý krok, hesla',pristupy='Odchody, soubory',aplikace='Seznam schválených',zarizeni='Aktualizace, wi-fi',ai='Data, asistenti',platby='Šéf, faktura',lide='Pravidla, školení',stalo='Co udělat hned'))}
@@ -252,9 +216,8 @@ for v,h1,p1,bk in(('cs','Díky, zpráva odešla','Přečtu si ji. Když jsi nech
     d='dist'+T[v]['fb']['act']; os.makedirs(d,exist_ok=True)
     open(d+'index.html','w').write(head(v,'<meta name="robots" content="noindex">\n','<link rel="stylesheet" href="/style.css">\n')+f'<main class="container lost"><h1>{h1}</h1><p class="lead">{p1}</p><div class="acts"><a class="btn" href="{V[v]["url"]}">{bk}</a></div></main>\n</body>\n</html>')
 
-# novinky: pět na stránku
-for l in NU:
-    for k in range(1,len(NP)+1): put(l,nurl(l,k),nurl('en' if l=='cs' else 'cs',k),newspage(l,k),ntitle(l,k),T[l]['nw']['p'])
+# sekce Novinky už není, staré adresy vedou na úvod
+open('dist/_redirects','w').write('/novinky/* / 301\n/en/news/* /en/ 301\n')
 
 open('dist/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 open('dist/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE+u}</loc></url>\n' for u in MAPA)+'</urlset>\n')

@@ -119,62 +119,14 @@ try:
     ok('hlavní titulek má na všech stránkách stejnou velikost',len(H1)==1,H1)
     c=b.new_context(); g=c.new_page(); z=g.goto(U+'/neexistuje'); ok('neznámá adresa ukáže vlastní stránku',z.status==404 and g.is_visible('text=Tady nic není')); 
     a=c.new_page(); a.goto(U+'/zacni/'); g.goto(U+'/en/start/'); a.click('#k2'); g.wait_for_timeout(200); ok('odškrtnutí se projeví i v druhé kartě',g.inner_text('output')=='1 of 5 done'); c.close()
-    # novinky a jejich pojistka
-    import copy,datetime as D,novinky as N
-    J=json.load(open('novinky.json')); dnes=D.date(2027,1,1) if max(n['datum'] for n in J)<='2027-01-01' else D.date.today()
-    ok('novinky: skutečný soubor projde',not N.zkontroluj(J,dnes),N.zkontroluj(J,dnes))
-    def zle(co,f):
-        K=copy.deepcopy(J); f(K); ok('novinky: pojistka zastaví '+co,bool(N.zkontroluj(K,dnes)))
-    zle('odkaz v textu',lambda K:K[0]['cs'].update(co='Podrobnosti jsou na https://podvod.example/x'))
-    zle('název webu v textu',lambda K:K[0]['en'].update(udelej='Go to apple-support-help.com and sign in there.'))
-    zle('HTML',lambda K:K[0]['cs'].update(co='<script>alert(1)</script> text novinky'))
-    zle('telefonní číslo',lambda K:K[0]['cs'].update(udelej='Zavolej hned na číslo +420 605 123 456 a řiď se pokyny.'))
-    zle('cizí zdroj',lambda K:K[0].update(zdroje=[['Apple','https://support.apple.com.evil.example/a']]))
-    zle('zdroj javascript:',lambda K:K[0].update(zdroje=[['Apple','javascript:alert(1)']]))
-    zle('jediný novinový zdroj',lambda K:K[0].update(zdroje=K[0]['zdroje'][:1]))
-    zle('dlouhý text',lambda K:K[0]['cs'].update(co='a '*200))
-    zle('chybějící angličtinu',lambda K:K[0].pop('en'))
-    zle('budoucí datum',lambda K:K[0].update(datum='2099-01-01'))
-    ok('novinky: pojistka zastaví zásah do jiného souboru a třetí novinku',N.zmeny(J,J,['cs.md'],0) and N.zmeny(J*2,[],['novinky.json'],0) and N.zmeny(J,J,['novinky.json'],12) and not N.zmeny(J,J,['novinky.json'],3))
-    ok('novinky: pojistka nedovolí automatu smazat starší',bool(N.zmeny(J[1:],J,['novinky.json'],0)))
-    def stranky(U,J,kde):
-        for l,z,home in(('cs','/novinky/','/'),('en','/en/news/','/en/')):
-            c=b.new_context(viewport={'width':1200,'height':900}); g=c.new_page(); e=[]; g.on('console',lambda m:e.append(m.text) if m.type=='error' else None)
-            n=-(-len(J)//5); vid=[]; poc=[]; zle=[]
-            for k in range(1,n+1):
-                r=g.goto(U+z+(f'{k}/' if k>1 else '')); vid+=g.locator('article h2').all_inner_texts(); poc.append(g.locator('article').count())
-                if r.status!=200 or g.locator('h1').count()!=1: zle.append(k)
-                if n>1 and g.inner_text('.pages .now')!=str(k): zle.append(('strana',k))
-                for h in g.evaluate('[...document.querySelectorAll("a[href^=\'/\']")].map(a=>a.getAttribute("href"))'):
-                    p=h.split('#')[0]; f=ROOT_+p+'index.html'
-                    if not os.path.exists(f) or ('#' in h and f'id="{h.split("#")[1]}"' not in open(f).read()): zle.append(h)
-            norm=lambda s:' '.join(s.replace('\xa0',' ').split()).replace('’',"'")
-            ok(f'{kde} {l}: nejvýš 5 na stránce, všechny právě jednou a od nejnovější',max(poc)<=5 and [norm(x) for x in vid]==[norm(x[l]['nadpis']) for x in J],(poc,len(vid)))
-            ok(f'{kde} {l}: odkazy, strany a nadpis v pořádku',not zle and not e,(zle[:5],e))
-            ok(f'{kde} {l}: za poslední stranou už nic není',g.goto(U+z+f'{n+1}/').status==404)
-            g.goto(U+home); tx=norm(g.locator('main').text_content()); ok(f'{kde} {l}: na úvodu novinky nejsou',not any(norm(x[l]['nadpis']) in tx for x in J) and g.locator('#novinky,#news').count()==0)
-            ok(f'{kde} {l}: novinky jsou v menu na úvodu i u firem',all((g.goto(U+p),g.locator('.who a').last.get_attribute('href')==z)[1] for p in((home,'/firmy/') if l=='cs' else (home,'/en/business/'))))
-            g.goto(U+home); g.locator('.who a').last.click(); ok(f'{kde} {l}: záložka Novinky a její označení',g.url==U+z and g.inner_text('.who [aria-current]')==('Novinky' if l=='cs' else 'News'))
-            if n>1:
-                g.locator('.pages .step').last.click(); ok(f'{kde} {l}: Starší vede na stranu 2',g.url==U+z+'2/'); g.locator('.pages .step').first.click(); ok(f'{kde} {l}: Novější zpátky na první',g.url==U+z)
-            for w,zoom in((320,0),(390,0),(390,1)):
-                g.set_viewport_size({'width':w,'height':800}); g.goto(U+z); 
-                if zoom: g.evaluate('document.documentElement.style.fontSize="200%"')
-                x=g.evaluate('[...document.querySelectorAll("header a,.who a,.who span,h1,h2,.pages *")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>e.textContent)'); ok(f'{kde} {l}: {w} px{" a dvojnásobné písmo" if zoom else ""} nic nepřetéká',not x and g.evaluate('document.documentElement.scrollWidth<=innerWidth'),x)
-            c.close()
-    ROOT_='dist'; stranky(U,J,'novinky')
-    # dvanáct zkušebních novinek v dočasné kopii
-    import tempfile,shutil,threading,http.server,functools
-    tmp=tempfile.mkdtemp()+'/w'; shutil.copytree('.',tmp,ignore=shutil.ignore_patterns('.git','*.png','*.zip','__pycache__'))
-    K=[]
-    for k in range(12):
-        x=copy.deepcopy(J[k%len(J)]); x['datum']=str(D.date(2026,12,31)-D.timedelta(k)); x['cs']['nadpis']=f'Zkušební novinka číslo {k+1}'; x['en']['nadpis']=f'Test news item number {k+1}'; K.append(x)
-    json.dump(K,open(tmp+'/novinky.json','w'),ensure_ascii=False); subprocess.run([sys.executable,tmp+'/build.py','https://zamknisito.com'],check=True)
-    class Tichy(http.server.SimpleHTTPRequestHandler):
-        def log_message(s,*a): pass
-    sv=http.server.ThreadingHTTPServer(('127.0.0.1',8131),functools.partial(Tichy,directory=tmp+'/dist')); threading.Thread(target=sv.serve_forever,daemon=True).start()
-    ROOT_=tmp+'/dist'; stranky('http://127.0.0.1:8131',K,'12 zkušebních novinek')
-    sv.shutdown(); shutil.rmtree(tmp)
+    # sekce Novinky je zrušená
+    import glob
+    f=[x for x in glob.glob('dist/**/*',recursive=True) if os.path.isfile(x) and not x.endswith(('.woff2','_redirects'))]; z=[x for x in f if re.search(r'href="[^"]*(/novinky/|/en/news/)"|zamknisito\.com/(novinky|en/news)',open(x).read().replace('kb.cz','')) ]
+    ok('po novinkách nezbyla stránka, záložka ani odkaz',not z and not os.path.exists('dist/novinky') and not os.path.exists('dist/en/news'),z)
+    ok('staré adresy novinek vedou na úvod',open('dist/_redirects').read()=='/novinky/* / 301\n/en/news/* /en/ 301\n')
+    g=b.new_page()
+    for p,ma in(('/',['Pro tebe','Pro firmu']),('/en/',['For you','For business']),('/firmy/',['Pro tebe','Pro firmu']),('/en/business/',['For you','For business'])): g.goto(U+p); x=g.locator('.who a,.who span').all_inner_texts(); ok(p+' v hlavním menu jsou dvě záložky',x==ma,x)
+    import threading,http.server,functools
     # připomínky
     from urllib.parse import parse_qs
     F='/tmp/odeslano.txt'
